@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Service Desk Энерго</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--y:#ffd100;--bg:#f4f4f4;--card:#fff;--tx:#1f1f1f;--mut:#8a8a8a;--line:#ececec;--ys:#fff3cd;--blue:#2f54eb;--outer:#d9d9d9;--map:#eef2ee;--green:#52c41a;--red:#f5222d;--orange:#fa8c16;--purple:#722ed1;--gray:#bfbfbf}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141414;--card:#1f1f1f;--tx:#e8e8e8;--mut:#8c8c8c;--line:#303030;--ys:#3d3410;--blue:#6f8cff;--outer:#0b0b0b;--map:#22282a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141414;--card:#1f1f1f;--tx:#e8e8e8;--mut:#8c8c8c;--line:#303030;--ys:#3d3410;--blue:#6f8cff;--outer:#0b0b0b;--map:#22282a;color-scheme:dark}
+#app.dark{--bg:#141414;--card:#1f1f1f;--tx:#e8e8e8;--mut:#8c8c8c;--line:#303030;--ys:#3d3410;--blue:#6f8cff;--outer:#0b0b0b;--map:#22282a}
+#app.light{--bg:#f4f4f4;--card:#fff;--tx:#1f1f1f;--mut:#8a8a8a;--line:#ececec;--ys:#fff3cd;--blue:#2f54eb;--outer:#d9d9d9;--map:#eef2ee}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--outer);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;color:var(--tx)}
+button,input,select,textarea{font:inherit;color:inherit}
+#frame{height:100%}
+body.phoneview #frame{width:400px;height:min(820px,calc(100% - 24px));margin:12px auto;border:10px solid #1b1b1b;border-radius:38px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#app{position:relative;height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--tx);overflow:hidden}
+header{height:48px;flex:none;background:var(--card);display:flex;align-items:center;gap:10px;padding:0 14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line)}
+.logo{background:var(--y);color:#111;font-weight:800;border-radius:7px;padding:4px 9px;letter-spacing:-.3px;font-size:15px}
+.logo i{color:#e53935;font-style:normal}
+.proto{font-size:11px;background:var(--ys);border:1px solid var(--y);border-radius:20px;padding:2px 8px;white-space:nowrap}
+.sp{flex:1}
+.hbtn{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 8px;cursor:pointer;font-size:12px}
+select.hbtn{width:auto}#hello{white-space:nowrap}
+.hbtn.on{background:var(--y);border-color:var(--y);color:#111}
+.wrap{flex:1;display:flex;min-height:0}
+aside{width:232px;flex:none;background:var(--card);overflow:auto;padding:8px 6px;border-right:1px solid var(--line)}
+.grp{font-weight:600;padding:9px 10px;display:flex;justify-content:space-between;cursor:pointer;border-radius:6px}
+.grp:hover{background:var(--bg)}
+.mi{padding:8px 10px 8px 30px;border-radius:6px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.mi:hover{background:var(--bg)}
+.mi.on{background:var(--ys)}
+.new{font-size:10px;background:var(--y);color:#111;border-radius:10px;padding:0 6px;font-weight:700}
+main{flex:1;overflow:auto;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-width:0}
+.page{background:var(--card);border-radius:10px;padding:16px;min-height:60%}
+h1{font-size:17px;margin:0 0 12px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h2{font-size:14px;margin:18px 0 8px;font-weight:600}
+.back{cursor:pointer;color:var(--mut);padding:0 4px}
+.mut{color:var(--mut)}.sm{font-size:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--y);color:#111;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer}
+.btn.g{background:var(--card);color:var(--tx);border:1px solid var(--line);font-weight:500}
+.btn.r{background:var(--card);color:var(--red);border:1px solid var(--red)}
+.btn.big{width:100%;padding:13px;font-size:15px;border-radius:10px}
+.btn.s{padding:5px 10px;font-size:12px}
+.chip{display:inline-block;border-radius:20px;padding:2px 9px;font-size:12px;white-space:nowrap;background:var(--bg)}
+.c-green{background:#e5f4e4;color:#237804}.c-blue{background:#e7f1fb;color:#1d39c4}.c-red{background:#fbebeb;color:#a8071a}.c-orange{background:#fdf0e0;color:#ad4e00}.c-gray{background:#eee;color:#555}.c-purple{background:#efedff;color:#531dab}.c-y{background:var(--ys);color:inherit}
+table{width:100%;border-collapse:collapse}
+th{background:var(--bg);text-align:left;font-weight:500;padding:8px;font-size:12px;white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.cl{cursor:pointer}tr.cl:hover td{background:var(--bg)}
+.tw{overflow:auto}
+a,.lnk{color:var(--blue);cursor:pointer;text-decoration:none}
+input[type=text],select,textarea{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--card);width:100%}
+textarea{min-height:64px;resize:vertical}
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card)}
+.box h3{margin:0 0 8px;font-size:13px;font-weight:600}
+.kpi b{font-size:22px;display:block}
+.kv{display:flex;gap:6px;padding:3px 0}.kv>span:first-child{color:var(--mut);min-width:120px}
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin:12px 0}
+.tab{padding:8px 0;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tab.on{color:#d49b00;border-color:var(--y)}
+.steps{display:flex;gap:3px;margin:10px 0;overflow:auto}
+.stp{flex:1;min-width:26px;height:6px;border-radius:3px;background:var(--line)}
+.stp.d{background:var(--y)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--gray);flex:none;cursor:pointer;margin-top:1px}
+.ck.d{background:var(--green);border-color:var(--green)}
+.task.dn .tt{text-decoration:line-through;color:var(--mut)}
+.feed{border-left:2px solid var(--line);margin-left:6px;padding-left:14px}
+.fe{position:relative;padding:0 0 14px}
+.fe:before{content:"";position:absolute;left:-20px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--y)}
+.kan{display:flex;gap:10px;overflow:auto;padding-bottom:8px}
+.col{flex:none;width:210px;background:var(--bg);border-radius:10px;padding:8px}
+.col h4{margin:2px 4px 8px;font-size:12px;font-weight:600;display:flex;justify-content:space-between}
+.kc{background:var(--card);border-radius:8px;padding:9px;margin-bottom:8px;cursor:pointer;border-left:3px solid var(--y)}
+.kc.late{border-left-color:var(--red)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--y)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px}
+.bars div{flex:1;background:var(--y);border-radius:4px 4px 0 0;position:relative;min-height:2px}
+.bars div.f{background:var(--gray)}
+.bars span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:var(--mut)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:7px 12px;cursor:pointer}
+.seg button.on{background:var(--y);border-color:var(--y);color:#111;font-weight:600}
+.alert{border-radius:8px;padding:10px 12px;margin:8px 0}
+.a-y{background:var(--ys)}.a-r{background:#fbebeb;color:#a8071a}.a-g{background:#e5f4e4;color:#237804}.a-b{background:#e7f1fb;color:#1d39c4}
+.stub{border:1px dashed var(--gray);border-radius:8px;padding:8px 12px;margin-bottom:12px;color:var(--mut);font-size:12px}
+#tabbar{display:none}
+#modal{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#modal.on{display:flex}
+.dlg{background:var(--card);border-radius:14px;padding:16px;width:100%;max-width:460px;max-height:92%;overflow:auto}
+.dlg h3{margin:0 0 12px;font-size:16px}
+.dlg label{display:block;margin:10px 0 5px;color:var(--mut);font-size:12px}
+#toast{position:absolute;left:50%;bottom:80px;transform:translateX(-50%);background:#222;color:#fff;border-radius:8px;padding:10px 16px;z-index:30;display:none;max-width:90%;text-align:center}
+.vc{border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:8px;cursor:pointer}
+.map{width:100%;border-radius:10px;border:1px solid var(--line);background:var(--map);display:block}
+.pulse{animation:p 1.6s infinite}@keyframes p{0%{r:8;opacity:.9}100%{r:26;opacity:0}}
+.only-m{display:none}
+/* mobile */
+.mobile aside{display:none}
+.mobile main{padding-bottom:76px}
+.mobile .page{padding:12px;border-radius:10px}
+.mobile .g2,.mobile .g3,.mobile .g4{grid-template-columns:1fr}
+.mobile .g4.k2,.mobile .g3.k2{grid-template-columns:1fr 1fr}
+.mobile .only-d{display:none}.mobile .only-m{display:block}
+.mobile .hide-m{display:none}.mobile header{gap:6px}.mobile .map{min-height:300px}
+.mobile #tabbar{display:flex;position:absolute;left:0;right:0;bottom:0;height:62px;background:var(--card);border-top:1px solid var(--line);z-index:10}
+#tabbar div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;gap:2px;cursor:pointer;color:var(--mut)}
+#tabbar div.on{color:var(--tx);font-weight:600}
+#tabbar svg{width:22px;height:22px}
+#tabbar .plus{flex:none;width:56px;height:56px;border-radius:50%;background:var(--y);color:#111;margin-top:-18px;font-size:30px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.mobile #modal{align-items:flex-end;padding:0}
+.mobile .dlg{border-radius:18px 18px 0 0;max-width:none}
+.mobile .tabs{gap:0}.mobile .tab{flex:1;text-align:center}
+/* v2 */
+.btn[disabled]{opacity:.5;cursor:default}
+.mobile .only-d{display:none!important}
+.av{display:inline-flex;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex:none}
+.av.b{width:46px;height:46px;font-size:17px}
+.srct{display:inline-block;font-size:10px;border:1px dashed var(--blue);color:var(--blue);border-radius:4px;padding:0 5px;margin-left:6px;font-weight:400;vertical-align:middle;white-space:nowrap}
+.srct.nw{border-color:#d49b00;color:#d49b00}
+.wz{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap;font-size:11px}
+.wz span{padding:3px 8px;border-radius:20px;background:var(--bg);color:var(--mut)}
+.wz .c{background:var(--y);color:#111;font-weight:600}.wz .d{background:#e5f4e4;color:#237804}
+.doc{background:#fff;color:#222;border:1px solid #ddd;border-radius:6px;padding:18px;font-size:12.5px;line-height:1.5;box-shadow:0 2px 8px rgba(0,0,0,.08);max-height:46vh;overflow:auto}
+.doc h4{margin:0 0 8px;font-size:15px;text-align:center;color:#222}.doc p{margin:6px 0}.doc table td{border-bottom:1px solid #eee;padding:4px 6px;color:#222}
+.sim{border:1px dashed var(--purple);color:var(--purple);background:transparent;border-radius:6px;padding:7px 12px;cursor:pointer;font-size:12px}
+.btn.simb{background:transparent;border:1px dashed var(--purple);color:var(--purple)}
+#modal.side{justify-content:flex-end;align-items:stretch;padding:0}
+#modal.side .dlg{max-width:400px;border-radius:0;max-height:none}
+#modal.wide .dlg{max-width:660px}
+.mobile #modal.side .dlg{max-width:none;border-radius:18px 18px 0 0;max-height:92%}
+.msg{max-width:88%;padding:9px 12px;border-radius:12px;margin:8px 0;background:var(--bg);width:fit-content}
+.msg.me{margin-left:auto;background:var(--ys)}
+.msg ul,.msg ol{margin:6px 0;padding-left:18px}.msg li{margin:4px 0}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wk>div{background:var(--bg);border-radius:8px;padding:6px;min-height:130px;min-width:0}
+.wk h4{margin:0 0 6px;font-size:11px;font-weight:600}
+.wt{background:var(--card);border-radius:6px;padding:5px 6px;margin-bottom:5px;font-size:11px;cursor:pointer;border-left:3px solid var(--y)}
+.wt.dn{opacity:.5;text-decoration:line-through}
+.mobile .wk{grid-template-columns:1fr}.mobile .wk>div{min-height:0}
+.ph{width:72px;height:72px;border-radius:8px;display:flex;align-items:flex-end;padding:4px;font-size:10px;color:#fff;background:linear-gradient(135deg,#8fa3ad,#4f6470);flex:none}
+.ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);flex:none}
+.ring b{background:var(--card);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:15px}
+.rec{display:inline-flex;gap:3px;align-items:center;height:18px}
+.rec i{width:3px;height:14px;background:var(--red);border-radius:2px;animation:wv .5s infinite alternate}
+.rec i:nth-child(2){animation-delay:.15s}.rec i:nth-child(3){animation-delay:.3s}.rec i:nth-child(4){animation-delay:.45s}
+@keyframes wv{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.scan{height:110px;border-radius:8px;background:repeating-linear-gradient(45deg,var(--bg),var(--bg) 10px,var(--line) 10px,var(--line) 20px);position:relative;overflow:hidden;margin:8px 0}
+.scan:after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--y);box-shadow:0 0 12px var(--y);animation:sc 1.1s infinite}
+@keyframes sc{from{top:0}to{top:100%}}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);animation:bl 1s infinite alternate}
+@keyframes bl{to{opacity:.25}}
+.lane{font-weight:600;margin:14px 0 6px}
+.col.ov{outline:2px dashed var(--y)}
+.kq{border:1px solid var(--line);border-radius:6px;padding:0 7px;cursor:pointer;background:var(--card)}
+.kq:hover{background:var(--y);color:#111}
+.dz{flex:1;border:2px dashed var(--line);border-radius:10px;padding:12px;text-align:center;color:var(--mut)}
+.dz.ov{border-color:var(--red);color:var(--red)}
+.bd{background:var(--red);color:#fff;border-radius:10px;font-size:10px;padding:0 5px;margin-left:3px}
+.nt{padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer}.nt.u{background:var(--ys)}
+.tm{font-variant-numeric:tabular-nums;color:var(--mut);width:42px;flex:none;font-size:12px;padding-top:2px}
+.pcab{max-width:380px;margin:auto;border:8px solid #1b1b1b;border-radius:30px;padding:16px;background:var(--card)}
+.ck.sq{border-radius:5px}
+ul.cl{margin:6px 0;padding-left:18px}ul.cl li{margin:4px 0}
+@media(max-width:1180px){#hello{display:none}}
+@media(max-width:1020px){.proto .hide-m{display:none}}
+.hbtn{white-space:nowrap}
+.grid>*{min-width:0}
+.kpi b{overflow-wrap:anywhere}
+@media(max-width:1100px){.g2{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:1020px){.proto{display:none}}
+
+/* большая база: сворачивание колонок, компактные карточки, сводка */
+.col .sub{font-size:11px;color:var(--mut);margin:-4px 4px 8px;display:flex;justify-content:space-between;gap:6px}
+.col h4 .czb{cursor:pointer;color:var(--mut);margin-left:8px}
+.col.cz{width:38px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 4px}
+.col.cz .vt{writing-mode:vertical-rl;font-size:12px;font-weight:600;white-space:nowrap}
+.kc.cmp{padding:6px 8px;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.kc.cmp b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;font-size:12.5px}
+.dot.r{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+.sumt td,.sumt th{text-align:center}.sumt td:first-child,.sumt th:first-child{text-align:left;white-space:nowrap}
+.sumt sup{color:var(--red);font-weight:600;margin-left:2px}.sumt tr.tot td{border-top:2px solid var(--line)}
+.scr{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:0 10px}
+/* ===== Service Desk: дополнения к стилям админки ===== */
+body{display:flex;flex-direction:column}
+.srct{display:none}#app.srcs .srct{display:inline-block}
+.srct.tz{border-color:#d4380d;color:#d4380d}.srct.new{border-color:#d49b00;color:#d49b00}
+.srcl{border:1px dashed var(--line);border-radius:8px;padding:8px 10px;margin-bottom:12px;font-size:12px;line-height:1.9}
+#frame{flex:1;min-height:0;height:auto}
+body.phoneview #frame{flex:none;height:min(820px,calc(100% - 64px))}
+#demo{flex:none;display:flex;align-items:center;gap:8px;padding:5px max(16px,env(safe-area-inset-right,0px)) 5px max(16px,env(safe-area-inset-left,0px));font-size:12px;color:#4a2396;background:#f1e9ff;border-bottom:1.5px dashed #722ed1;white-space:nowrap;overflow-x:auto}
+#demo select,#demo button{font-size:12px;border:1px solid #c9b2f2;background:#fff;color:#3b1a80;border-radius:6px;padding:3px 8px;cursor:pointer;width:auto}
+#demo button.on{background:#722ed1;color:#fff;border-color:#722ed1}
+#demo .dsep{width:1px;height:18px;background:#c9b2f2}
+#mseg{display:flex;gap:3px}
+.hsrch{position:relative;flex:0 1 320px;min-width:0}
+.hsrch input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;font-size:13px}
+#fres{position:absolute;top:calc(100% + 6px);left:0;right:0;min-width:320px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.22);z-index:30;padding:4px;max-height:60vh;overflow:auto}
+.fr{padding:8px;border-radius:6px;cursor:pointer}.fr:hover{background:var(--bg)}
+#hrole{font-size:11px;color:var(--mut)}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1100px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mobile .g5{grid-template-columns:1fr 1fr}
+.red{color:var(--red)}
+.age{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle;flex:none}
+.age.g{background:#52c41a}.age.y{background:#fadb14}.age.r{background:#f5222d}.age.rr{background:#f5222d;box-shadow:0 0 0 3px rgba(245,34,45,.25);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.age.rr,.live,.scan:after{animation:none}}
+.lg{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.bars2{display:flex;align-items:flex-end;gap:4px;height:110px}
+.bars2>div{flex:1;display:flex;align-items:flex-end;gap:1px;height:100%;position:relative}
+.bars2 i{flex:1;background:var(--y);border-radius:3px 3px 0 0;min-height:2px}.bars2 i.f{background:var(--gray)}
+.bars2 span{position:absolute;bottom:-17px;left:0;right:0;text-align:center;font-size:9px;color:var(--mut)}
+.fill{display:inline-block;width:56px;height:7px;border-radius:4px;background:var(--line);overflow:hidden;vertical-align:middle}
+.fill i{display:block;height:100%;background:#52c41a}.fill.lo i,.fill.hi i{background:#fa8c16}
+.pstep{display:flex;gap:2px;margin:8px 0 4px;overflow-x:auto;padding-bottom:4px}
+.ps{flex:1;min-width:64px;display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--mut)}
+.ps i{height:6px;border-radius:3px;background:var(--line)}
+.ps.d i{background:#52c41a}.ps.c i{background:var(--y)}.ps.c{color:var(--tx);font-weight:600}
+.opt{border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin:6px 0;cursor:pointer;background:var(--card)}
+.opt:hover{border-color:var(--y)}.opt.on{border-color:var(--y);background:var(--ys)}
+.lb{display:block;margin:14px 0 6px;font-weight:600}
+.mbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.mbar button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;cursor:pointer}
+.mbar button.on{background:var(--y);border-color:var(--y);color:#111;font-weight:600}
+.stop{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);align-items:flex-start}
+.stop .n,.pt .n{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.stop.dn{opacity:.5}
+.tg{display:inline-block;width:36px;height:20px;border-radius:10px;background:var(--gray);position:relative;cursor:pointer;vertical-align:middle;flex:none}
+.tg:after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.tg.on{background:#52c41a}.tg.on:after{left:18px}
+.nwc{background:var(--ys)}
+.loss{background:rgba(250,140,22,.12);color:var(--tx);border-left:3px solid var(--orange);border-radius:6px;padding:7px 10px;margin:4px 0 8px;font-size:13px}.loss.big{font-size:14px;padding:10px 12px}
+.rc{border:1px solid var(--green);background:rgba(82,196,26,.08);border-radius:8px;padding:10px;margin-top:10px}
+.recm{border:1px solid var(--y);background:var(--ys);border-radius:10px;padding:12px;margin-bottom:12px}
+.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px;font-size:13px}.recs b{display:block}.recs span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--y);color:#111;font-weight:700;font-size:11px;margin-bottom:4px}
+.mobile .recs{grid-template-columns:1fr}
+/* телефон */
+.appw{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.appl{flex:1 1 300px;min-width:0;max-width:520px}
+.phone{flex:none;width:340px;max-width:100%;height:660px;border:10px solid #1b1b1b;border-radius:40px;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.25);margin:0 auto}
+.pnotch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:110px;height:20px;background:#1b1b1b;border-radius:0 0 14px 14px;z-index:2}
+.pscr{height:100%;overflow:auto;padding:28px 12px 16px}
+.phd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pshift{background:#e5f4e4;color:#237804;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:12px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.pshift.ot{background:#fbebeb;color:#a8071a}
+.pq{background:#555;color:#fff;border-radius:8px;padding:7px 10px;font-size:12px;margin:6px 0}
+.ptabs{display:flex;gap:4px;margin:8px 0}.ptabs span{flex:1;text-align:center;padding:7px;border-radius:8px;background:var(--card);cursor:pointer;font-size:13px}.ptabs span.on{background:var(--y);color:#111;font-weight:600}
+.pt{background:var(--card);border-radius:12px;padding:10px;margin:6px 0;cursor:pointer;border:1px solid var(--line)}
+.pt.cur{border-color:var(--y);box-shadow:0 0 0 2px var(--y)}.pt.dn{opacity:.5}
+.pbox{background:var(--card);border-radius:10px;padding:10px;margin:8px 0;border:1px solid var(--line)}
+.ph.sm2{width:56px;height:56px}
+.ph.empty{background:var(--bg);color:var(--mut);border:1px dashed var(--line)}
+.sticker{display:flex;gap:12px;align-items:center;background:#ffd100;color:#111;border-radius:14px;padding:12px;margin-top:12px;max-width:320px}
+.qr{width:96px;height:96px;background:#fff;border-radius:6px;padding:4px;flex:none}
+/* поток шагов */
+.flow{list-style:none;margin:10px 0;padding:0}
+.flow li{position:relative;padding:0 0 14px 132px;min-height:36px}
+.flow li::before{content:"";position:absolute;left:118px;top:6px;bottom:-6px;border-left:2px solid var(--line)}
+.flow li:last-child::before{display:none}
+.flow li::after{content:"";position:absolute;left:113px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--card)}
+.flow .who{position:absolute;left:0;top:0;width:104px;text-align:right;font-size:12px;font-weight:600;color:var(--c)}
+.flow .what{font-weight:500}
+.flow .pain,.flow .gain{display:inline-block;margin-top:4px;font-size:12px;border-radius:6px;padding:2px 8px}
+.flow .pain{color:#a8071a;background:#fbebeb}.flow .gain{color:#237804;background:#e5f4e4}
+.mobile .flow li{padding-left:24px}.mobile .flow li::before{left:5px}.mobile .flow li::after{left:0}.mobile .flow .who{position:static;text-align:left;display:block;width:auto}
+.arch{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:720px}
+.arch .ab{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.arch .ab span{font-size:12px;color:var(--mut)}
+.arch .base{grid-column:1/-1;background:var(--ys);border-color:var(--y)}
+.mobile .arch{grid-template-columns:1fr}
+.feed{max-height:320px;overflow:auto}
+
+.demo-in{border:1.5px dashed #722ed1;color:#4a2396;background:#f1e9ff;border-radius:8px;padding:6px 10px;font-size:12px;margin-bottom:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.demo-in select{width:auto;font-size:12px;padding:3px 6px;background:#fff;color:#3b1a80;border-color:#c9b2f2}
+.engw{max-width:560px}
+</style>
+</head>
+<body>
+<div id="demo"><b>Прототип</b><span>· данные вымышленные</span><span class="dsep"></span><span>Роль</span><select id="role" onchange="A.role(this.value)"><option value="kc">Оператор КЦ</option><option value="coord" selected>Координатор</option><option value="eng">Техник</option><option value="lead">Руководитель сервиса</option></select><span>Модель</span><span id="mseg"><button data-m="A" onclick="A.model('A')">А Диспетчерская</button><button data-m="B" onclick="A.model('B')">Б Биржа</button><button data-m="C" onclick="A.model('C')">В Маршрут дня</button></span><span class="dsep"></span><button id="sbt" onclick="A.srcs()">🔗 Источники данных</button><button onclick="A.teleMenu()">⚡ Событие телеметрии</button><button onclick="A.go('how')">Как это работает</button><button id="pv" onclick="A.phone()">📱 Телефон</button><button onclick="A.theme()" title="Тема">☀</button></div>
+<div id="frame"><div id="app">
+<header>
+  <span class="logo">energo<i>≡</i></span>
+  <div class="hsrch hide-m"><input type="text" placeholder="№ заявки, код станции или место" oninput="A.find(this.value)" onfocus="A.find(this.value)"><div id="fres" hidden></div></div>
+  <span class="sp"></span>
+  <button class="hbtn" onclick="A.bell()" title="Уведомления">🔔<span id="bell"></span></button>
+  <span class="hide-m" style="text-align:right;line-height:1.2"><span id="hello"></span><br><span id="hrole"></span></span>
+</header>
+<div class="wrap"><aside id="nav"></aside><main id="main"></main></div>
+<nav id="tabbar"></nav>
+<div id="modal" onclick="if(event.target===this)A.close()"><div class="dlg" id="dlg"></div></div>
+<div id="toast"></div>
+</div></div>
+<script>
+/* ===== 1. Данные прототипа Service Desk. Все названия, люди, номера — вымышленные ===== */
+const NOW=new Date(2026,10,23,13,40); /* понедельник, 23 ноября 2026, 13:40 */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,ri=(a,b)=>a+Math.floor(rnd()*(b-a+1)),pick=a=>a[Math.floor(rnd()*a.length)];
+
+/* Категории заявок — по ТЗ, норматив SLA в часах (настраивается в «Настройках SLA») */
+const CAT={
+ pb:{n:'Проверка наличия пауэрбанка',s:'Аренда не закрылась',h:72,auto:false,chk:true,ic:'🔋'},
+ fill:{n:'Пополнение станции',s:'Заполнение меньше 25%',h:12,auto:true,chk:false,ic:'⬆'},
+ unload:{n:'Выгрузка станции',s:'Заполнение больше 75%',h:12,auto:true,chk:false,ic:'⬇'},
+ alien:{n:'Извлечение чужого пауэрбанка',s:'Пауэрбанк другого сервиса',h:72,auto:false,chk:true,ic:'✋'},
+ off:{n:'Станция не в сети',s:'Нет связи с сервером',h:24,auto:true,chk:true,ic:'📡'},
+ fault:{n:'Неисправность оборудования',s:'Слот, экран, питание, корпус',h:48,auto:false,chk:true,ic:'🔧'},
+ to:{n:'Плановое ТО',s:'Мойка, диагностика, обновление',h:168,auto:false,chk:false,ic:'🧽'},
+ doc:{n:'Документооборот',s:'Договор или акт с площадкой',h:120,auto:false,chk:false,ic:'📄'},
+ other:{n:'Другое',s:'Нет подходящей категории',h:72,auto:false,chk:true,ic:'•'}};
+/* Статусы — по ТЗ (раздел 7.1) + «На бирже» для модели Б */
+const STS={new:'Создана',coord:'У координатора',pool:'На бирже',assigned:'Назначена технику',accepted:'Принята',road:'В пути',onsite:'На объекте',work:'Идёт ремонт',wait:'Ожидание',esc:'Требует эскалации',done:'Выполнена',check:'Проверка координатором',closed:'Закрыта',auto:'Закрыта автоматически',cancel:'Отменена'};
+const COLS=[['Новые',['new','coord','pool']],['Назначены',['assigned']],['В работе',['accepted','road','onsite','work','wait','esc']],['На проверке',['done','check']],['Закрыты',['closed','auto','cancel']]];
+const OPEN=['new','coord','pool','assigned','accepted','road','onsite','work','wait','esc','done','check'];
+const PRE=['new','coord','pool','assigned']; /* до начала работ — можно закрыть автоматически */
+const OWN={ee:'Станция EnerGO, обслуживает EnerGO',fe:'Станция франчайзи, обслуживает EnerGO',ef:'Станция EnerGO, обслуживает франчайзи',ff:'Станция франчайзи, обслуживает франчайзи'};
+const STYPE=[['Шестерка верх (CS-S06)',6],['Двенадцатка (CS-S12)',12],['Минигигант (CS-S24)',24]];
+const TARIFF='[280] 150₽ — первый час / 100₽ — следующие 23 часа (+300₽ депозит)';
+const OT_REASONS=['Аварийный вызов','Сложная неисправность','Задержка поставки материалов','Ожидание доступа к объекту','Пробки','Погодные условия','Удалённость объекта','Повторный ремонт','Ошибка планирования','Длительная диагностика','Иное'];
+const SLA_REASONS=['Позднее назначение техника','Нет свободных техников','Ожидание материалов','Удалённость объекта','Пробки','Нет доступа к объекту','Повторный ремонт','Технический сбой'];
+const ESC_REASONS=['Нужен техник выше квалификацией','Повторная неисправность','Нет запасных частей','Конфликт на площадке','Нужна помощь производителя'];
+const WAIT_REASONS=['Ожидание запчастей','Ожидание доступа к объекту','Ожидание согласования','Ожидание техподдержки'];
+
+/* Люди (вымышленные) */
+const PPL={kc:{n:'Ксения Лебедева',r:'Оператор КЦ',c:'#1f6fb2'},coord:{n:'Ольга Майорова',r:'Координатор, Москва',c:'#b7791f'},coord2:{n:'Тимофей Рябов',r:'Координатор, регионы',c:'#b7791f'},lead:{n:'Виктор Захаров',r:'Руководитель сервисной службы',c:'#9b2c55'}};
+const ENG=[
+ {id:'e1',n:'Игорь Ланской',reg:'Москва',zone:'Центр',x:470,y:250,shift:'08:12',hrs:5.5,pb:14,c:'#2f7d32'},
+ {id:'e2',n:'Павел Ершов',reg:'Москва',zone:'Север',x:300,y:120,shift:'09:05',hrs:4.6,pb:9,c:'#1d39c4'},
+ {id:'e3',n:'Руслан Нуриев',reg:'Москва',zone:'Метро',x:560,y:330,shift:'05:20',hrs:8.3,pb:21,c:'#c41d7f'},
+ {id:'e4',n:'Сергей Котов',reg:'Москва',zone:'Восток',x:760,y:260,shift:'08:40',hrs:5,pb:6,c:'#d48806'},
+ {id:'e5',n:'Антон Белых',reg:'Казань',zone:'Казань',fr:'ИП «Волга-Заряд» (франчайзи)',shift:'09:00',hrs:4.7,pb:11,c:'#08979c'},
+ {id:'e6',n:'Денис Шилов',reg:'Екатеринбург',zone:'Екатеринбург',fr:'ООО «Урал Энерджи» (франчайзи)',shift:null,hrs:0,pb:4,c:'#531dab'}];
+const coordOf=reg=>reg==='Москва'?'coord':'coord2';
+
+/* Компании и места (вымышленные), станции на них */
+const PLACES=[
+ ['ТЦ «Меридиан»','Торговый центр','пл. Вокзальная, 1','Центр',520,330,2,'ee'],
+ ['Кинотеатр «Луч»','Кинотеатр','пр. Речной, 40','Восток',820,300,1,'ee'],
+ ['Пекарня «Булка» (Центр)','Пекарня','ул. Мостовая, 9','Центр',560,290,1,'fe'],
+ ['Пиццерия «Тесто»','Пиццерия','ул. Лесная, 4','Север',250,160,1,'ee'],
+ ['м. Курская, вестибюль','Метро','вестибюль станции','Метро',610,270,1,'ee'],
+ ['м. Таганская, переход','Метро','переход на кольцевую','Метро',600,360,1,'ee'],
+ ['м. Белорусская, выход 2','Метро','выход к вокзалу','Метро',360,190,1,'ee'],
+ ['м. Комсомольская, зал','Метро','центральный зал','Метро',640,200,1,'ee'],
+ ['м. Парк культуры','Метро','южный вестибюль','Метро',400,400,1,'ee'],
+ ['м. Новослободская','Метро','вестибюль','Метро',420,150,1,'ee'],
+ ['Бизнес-центр «Квадрат»','Бизнес-центр','ул. Садовая, 40','Центр',470,230,1,'ee'],
+ ['Фитнес-клуб «Атлет»','Фитнес','ул. Лесная, 22','Север',300,110,1,'fe'],
+ ['Караоке «Нота»','Караоке','пр. Речной, 15','Восток',700,230,1,'ee'],
+ ['Бар «Полночь»','Бар','пр. Речной, 8','Восток',680,190,1,'ee'],
+ ['Коворкинг «Улей»','Коворкинг','ул. Школьная, 18','Юг',300,500,1,'ee'],
+ ['Кофейня «Зерно и пар»','Кофейня','ул. Садовая, 16','Центр',440,262,1,'ee'],
+ ['Хостел «Рюкзак»','Хостел','ул. Вокзальная, 12','Центр',585,385,1,'fe'],
+ ['ТЦ «Галактика»','Торговый центр','ш. Северное, 6','Север',200,80,2,'ee'],
+ ['Ресторан «Сковорода»','Ресторан','наб. Тихая, 3','Восток',740,240,1,'ee'],
+ ['Клуб «Орбита»','Ночной клуб','ул. Заречная, 31','Восток',790,170,1,'ee'],
+ ['Антикафе «Настолка»','Антикафе','ул. Школьная, 5','Юг',380,470,1,'ee'],
+ ['Суши-бар «Васаби»','Ресторан','ул. Мостовая, 24','Центр',600,300,1,'ee'],
+ ['Отель «Вокзальный»','Отель','пл. Вокзальная, 4','Центр',540,350,1,'fe'],
+ ['Барбершоп «Борода»','Барбершоп','ул. Садовая, 21','Центр',470,225,1,'ee'],
+ ['Аптека «Здравница»','Аптека','ул. Школьная, 7','Юг',340,450,1,'ee'],
+ ['ТЦ «Южный двор»','Торговый центр','пр. Южный, 77','Юг',450,540,2,'ee'],
+ ['Казань, ТЦ «Кремлёвский»','Торговый центр','ул. Баумана, 12','Казань',0,0,2,'ff'],
+ ['Казань, кофейня «Чак-чак»','Кофейня','ул. Пушкина, 3','Казань',0,0,1,'ff'],
+ ['Казань, вокзал, зал ожидания','Вокзал','Привокзальная пл., 1','Казань',0,0,1,'ef'],
+ ['Екатеринбург, ТРЦ «Исеть»','Торговый центр','ул. Малышева, 5','Екатеринбург',0,0,2,'ff'],
+ ['Екатеринбург, бар «Плотина»','Бар','пр. Ленина, 40','Екатеринбург',0,0,1,'ff']];
+const PL=PLACES.map((p,i)=>({id:31000+i,n:p[0],type:p[1],addr:p[2],zone:p[3],x:p[4],y:p[5],reg:['Казань','Екатеринбург'].includes(p[3])?p[3]:'Москва',own:p[7],co:'ООО «'+(p[0].match(/«([^»]+)»/)||[0,'Метро-Сервис'])[1]+'»',mount:String(ri(1,28)).padStart(2,'0')+'.'+String(ri(1,12)).padStart(2,'0')+'.'+pick(['2024','2025','2026']),hours:p[1]==='Метро'?'05:30–01:00':p[1]==='Ночной клуб'?'Чт–Вс 18:00–06:00':'10:00–22:00',pass:p[1]==='Метро'||p[1]==='Бизнес-центр'}));
+const ST=[];let sc=410000;
+PL.forEach((p,i)=>{for(let k=0;k<PLACES[i][6];k++){const tp=p.type==='Метро'||p.type==='Торговый центр'?(k?0:pick([1,2])):pick([0,0,1]);const sl=STYPE[tp][1];
+ ST.push({id:315000+ST.length,code:String(sc+=ri(3,40)),pl:p.id,tp,slots:sl,pb:ri(Math.round(sl*.3),Math.round(sl*.7)),on:true,last:ri(1,4),fid:'ENGT0'+ri(6,9)+ri(24,26)+String(ri(1e6,9e6)),iccid:'8970199'+ri(1e8,9e8),x:p.x+(k?22:0),y:p.y+(k?14:0),wash:ri(2,19),trend:pick([-1,0,0,0,0,0,0,1,1,-1,2,-2])})}});
+const stById=id=>ST.find(s=>s.id===+id),stByCode=c=>ST.find(s=>s.code===String(c)),plById=id=>PL.find(p=>p.id===+id),plOf=s=>plById(s.pl),engById=id=>ENG.find(e=>e.id===id);
+/* состояние станций для демонстрации */
+const stN=n=>ST[n];
+stN(4).pb=1;stN(4).trend=-3;          /* Пиццерия «Тесто» — почти пустая */
+stN(5).pb=1;                           /* м. Курская — почти пустая */
+stN(8).pb=stN(8).slots;stN(8).trend=2; /* м. Комсомольская — переполнена */
+stN(2).on=false;stN(2).last=190;       /* Кинотеатр «Луч» — не в сети */
+stN(14).on=false;stN(14).last=42;      /* Бар «Полночь» — не в сети */
+stN(1).wash=31;stN(7).wash=24;stN(9).wash=18;
+ST.forEach(s=>{const p=plOf(s);s.reg=p.reg;s.zone=p.zone;s.own=p.own});
+
+/* Заявки */
+let tid=10231;
+function mkT(o){const t=Object.assign({id:++tid,cat:'other',st:'new',sid:ST[0].id,src:'КЦ',age:0,eng:null,desc:'',slot:null,rent:null,phone:null,photos:[],log:[],com:[],prio:'Обычный'},o);
+ const s=stById(t.sid);t.reg=s.reg;t.coord=coordOf(s.reg);return t}
+const T=[];
+const add=o=>{const t=mkT(o);T.push(t);return t};
+const L=(t,min,who,txt)=>t.log.push({min,who,txt});
+/* открытые заявки на старт показа */
+(function(){const s=i=>ST[i].id;
+ let t=add({cat:'pb',st:'coord',sid:s(0),src:'КЦ',age:38,desc:'Вернул пауэрбанк в слот 7 в 12:58, аренда продолжает идти.',slot:7,rent:'802311',phone:'+7 900 •••-••-41'});L(t,38,'Ксения Лебедева','Создала заявку по звонку пользователя');L(t,38,'Система','Норматив 72 ч, координатор: Ольга Майорова');
+ t=add({cat:'off',st:'assigned',sid:s(2),src:'Телеметрия',age:190,eng:'e4',desc:'Станция не выходит на связь 3 ч 10 мин.'});L(t,190,'Система','Создана автоматически: нет связи больше 30 минут');L(t,150,'Ольга Майорова','Назначила: Сергей Котов');
+ t=add({cat:'fill',st:'road',sid:s(4),src:'Телеметрия',age:260,eng:'e2',desc:'Осталось 1 из 6 пауэрбанков.'});L(t,260,'Система','Создана автоматически: заполнение 17%');L(t,230,'Павел Ершов','Принял заявку');L(t,12,'Павел Ершов','В пути');
+ t=add({cat:'fault',st:'work',sid:s(5),src:'Координатор',age:520,eng:'e3',desc:'Не открывается шторка слота 3.',slot:3,photos:[{k:'before',l:'Шторка слота 3'}]});L(t,520,'Ольга Майорова','Создала по сообщению техника');L(t,95,'Руслан Нуриев','На объекте');L(t,80,'Руслан Нуриев','Начал работы');
+ t=add({cat:'unload',st:'pool',sid:s(8),src:'Телеметрия',age:22,desc:'Заполнение 100%: пользователи не могут вернуть пауэрбанк.'});L(t,22,'Система','Создана автоматически: заполнение больше 75%');
+ t=add({cat:'alien',st:'coord',sid:s(16),src:'КЦ',age:840,desc:'В слоте 2 застрял пауэрбанк другого сервиса.',slot:2});L(t,840,'Ксения Лебедева','Создала по звонку пользователя');
+ t=add({cat:'pb',st:'wait',sid:s(1),src:'КЦ',age:1560,eng:'e1',desc:'Пользователь вернул пауэрбанк, станция его не видит.',slot:11,rent:'802190',phone:'+7 900 •••-••-07',wait:'Ожидание доступа к объекту'});L(t,1560,'Ксения Лебедева','Создала заявку');L(t,1400,'Игорь Ланской','Принял');L(t,600,'Игорь Ланской','Ожидание: ТЦ пускает техников только до 10:00');
+ t=add({cat:'off',st:'esc',sid:s(14),src:'Телеметрия',age:1700,eng:'e4',desc:'Станция не в сети. Повторно за 2 недели.',esc:'Повторная неисправность'});L(t,1700,'Система','Создана автоматически');L(t,300,'Сергей Котов','Эскалация: заменить модем, повторный сбой');
+ t=add({cat:'to',st:'assigned',sid:s(9),src:'План',age:300,eng:'e3',desc:'Плановая санобработка станции в метро.',sub:'Санобработка'});L(t,300,'Система','Создана по графику моек: прошло 18 дней');
+ t=add({cat:'doc',st:'coord',sid:s(24),src:'Менеджер',age:2900,desc:'Подписать акт за октябрь с площадкой.'});L(t,2900,'Алина Ветрова (CRM)','Создала из карточки заведения');
+ t=add({cat:'fault',st:'check',sid:s(11),src:'КЦ',age:1300,eng:'e1',desc:'Экран станции не горит.',photos:[{k:'before',l:'Экран не горит'},{k:'after',l:'Экран после замены'}],com:[{who:'Игорь Ланской',t:'Заменил блок питания экрана, станция работает.'}]});L(t,1300,'Ксения Лебедева','Создала');L(t,120,'Игорь Ланской','Выполнена, фото приложены');
+ t=add({cat:'pb',st:'coord',sid:ST.find(x=>x.reg==='Казань').id,src:'КЦ',age:430,desc:'Аренда не закрылась после возврата.',slot:4,rent:'802277',phone:'+7 900 •••-••-63'});L(t,430,'Ксения Лебедева','Создала');
+ t=add({cat:'off',st:'assigned',sid:ST.filter(x=>x.reg==='Екатеринбург')[1].id,src:'Телеметрия',age:1980,eng:'e6',desc:'Станция не в сети 33 часа.'});L(t,1980,'Система','Создана автоматически');L(t,1900,'Тимофей Рябов','Назначил: Денис Шилов');
+ t=add({cat:'other',st:'new',sid:s(18),src:'Партнёр',age:6,desc:'Партнёр просит перенести станцию ближе к кассе.'});L(t,6,'Партнёр','Обращение из кабинета партнёра');
+})();
+/* переработки */
+const OT=[{eng:'e3',d:'20.11',dur:'1 ч 40 мин',t:10380,why:'Аварийный вызов',st:'wait'},{eng:'e4',d:'19.11',dur:'2 ч 05 мин',t:10356,why:'Пробки',st:'wait'},{eng:'e1',d:'17.11',dur:'0 ч 45 мин',t:10311,why:'Ожидание доступа к объекту',st:'ok'},{eng:'e3',d:'16.11',dur:'1 ч 10 мин',t:10299,why:'Сложная неисправность',st:'ok'},{eng:'e2',d:'13.11',dur:'0 ч 30 мин',t:10270,why:'Ошибка планирования',st:'no'}];
+/* история закрытых заявок — для KPI, истории станций и дашборда */
+(function(){const cats=['pb','fill','fill','unload','off','fault','to','pb','alien','off'],moscow=ENG.slice(0,4);
+ for(let i=0;i<120;i++){const c=pick(cats),e=i%9===0?ENG[4]:pick(moscow),pool=ST.filter(s=>s.reg===e.reg),s=pick(pool),k=e.id==='e4'?1.25:e.id==='e3'?.95:e.id==='e2'?.7:.8;
+  const dur=Math.max(30,Math.round(CAT[c].h*60*k*(0.25+rnd()*0.9))),day=ri(0,29);
+  const t=mkT({cat:c,st:rnd()<.12&&CAT[c].auto?'auto':'closed',sid:s.id,src:c==='pb'||c==='alien'?'КЦ':c==='to'?'План':'Телеметрия',age:day*1440+ri(60,900),eng:e.id,dur,desc:CAT[c].s,photos:[{k:'before',l:'До'},{k:'after',l:'После'}],day});
+  if(t.st==='auto'){t.eng=null;t.dur=ri(20,200)}
+  if(c==='pb'&&i%3===0){t.fl=1;t.eng=null;t.dur=ri(3,15);t.photos=[]}
+  T.push(t)}
+ tid=Math.max(tid,10400);
+ OT.forEach(o=>{const c=T.find(t=>t.eng===o.eng&&t.st==='closed'&&!OT.some(q=>q!==o&&q.t===t.id));o.t=c?c.id:null})})();
+const tById=id=>T.find(t=>t.id===+id);
+
+/* Аренды по станции (вымышленные) */
+const rentsOf=s=>[0,1,2].map(i=>({id:802300-i*7-(s.id%7),pb:'ENG'+(48210+s.id%500+i),slot:((s.id+i*3)%s.slots)+1,phone:'+7 900 •••-••-'+String(10+(s.id+i*17)%89),start:['12:41','11:58','10:07'][i],end:i===0?'—':['12:58','11:02'][i-1]||'09:40',st:i===0?'Активна':'Завершена'}));
+
+/* Маршруты дня (модель В) */
+const ROUTE={};
+/* уведомления */
+const N=[{t:'Заявка №10239 «Станция не в сети» просрочена: 28 ч при нормативе 24 ч',tid:10239,u:1,w:'25 мин назад'},{t:'Новая заявка из кабинета партнёра: ТЦ «Галактика»',tid:10245,u:1,w:'6 мин назад'},{t:'Выгрузка станции на бирже 22 минуты, никто не взял',tid:10236,u:1,w:'2 мин назад'}];
+
+/* ===== 2. Ядро: состояние, помощники, маршрутизация заявок, оболочка ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const app=$('#app');const A={},P={};let F={};
+const S={page:'dash',id:null,tab:'info',role:'coord',model:'A',qr:false,me:'e1',off:false,q:[],
+ flt:{grp:'open',cat:'',reg:'',eng:'',sla:'',src:'',q:''},tv:'list',stf:{reg:'',st:'',q:''},app:{scr:'home',tid:null,tab:'my',stop:null},
+ open:{sd:1},lim:{},nt:0,demoT0:Date.now(),srcs:false};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chip=(t,c)=>`<span class="chip ${c||''}">${t}</span>`;
+const av=(e,b)=>e?`<span class="av ${b?'b':''}" style="background:${e.c}" title="${e.n}">${e.n.split(' ').map(w=>w[0]).join('')}</span>`:'';
+const btns=(...b)=>`<div class="row" style="margin-top:16px">${b.join('')}</div>`;
+const cancel=`<button class="btn g" onclick="A.close()">Отмена</button>`;
+const seg=(g,opts,cur)=>`<div class="seg" data-g="${g}">${opts.map(o=>{const [l,v]=Array.isArray(o)?o:[o,o];return `<button class="${v===cur?'on':''}" onclick="A.pick('${g}','${v}',this)">${l}</button>`}).join('')}</div>`;
+const kv=(a,b)=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`;
+const nw=t=>`<span class="srct nw">${t||'новое'}</span>`;
+const src=(k,t)=>`<span class="srct ${k}">${k==='adm'?'из админки':k==='tz'?'уточнить':'новое'}${t?' · '+t:''}</span>`;
+const SRC_LEGEND=()=>`<div class="srcl"><b>Источники данных:</b> ${src('adm')} уже есть в админке, видели в интерфейсе · ${src('tz')} нужно уточнить, есть ли эти данные в платформе · ${src('new')} добавляет Service Desk</div>`;
+/* время */
+const pad=n=>String(n).padStart(2,'0');
+function at(min){const d=new Date(NOW-min*60000),today=d.toDateString()===NOW.toDateString(),y=new Date(NOW-864e5).toDateString()===d.toDateString();return (today?'сегодня':y?'вчера':pad(d.getDate())+'.'+pad(d.getMonth()+1))+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
+function dur(min){min=Math.max(0,Math.round(min));if(min<60)return min+' мин';const h=Math.floor(min/60),m=min%60;if(h<24)return h+' ч'+(m?' '+m+' мин':'');const d=Math.floor(h/24);return d+' д '+(h%24)+' ч'}
+const ageCls=m=>m<180?'g':m<720?'y':m<1440?'r':'rr';
+const AGE_TXT={g:'до 3 ч',y:'3–12 ч',r:'12–24 ч',rr:'больше 24 ч'};
+const isOpen=t=>OPEN.includes(t.st);
+const tAge=t=>isOpen(t)?t.age:(t.dur||t.age);
+const norm=t=>CAT[t.cat].h*60;
+const slaP=t=>tAge(t)/norm(t);
+const slaSt=t=>{const p=slaP(t);return p>1?['просрочена','c-red']:p>=.8?['риск просрочки','c-orange']:['в норме','c-green']};
+const stOf=t=>stById(t.sid),plT=t=>plOf(stOf(t));
+const stChip=t=>chip(STS[t.st],t.st==='esc'?'c-red':t.st==='pool'?'c-purple':['closed','auto'].includes(t.st)?'c-green':t.st==='cancel'?'c-gray':['done','check'].includes(t.st)?'c-blue':['coord','new'].includes(t.st)?'c-orange':'c-y');
+const ageDot=t=>`<span class="age ${ageCls(tAge(t))}" title="В очереди ${dur(tAge(t))}"></span>`;
+const fillP=s=>Math.round(s.pb/s.slots*100);
+const fillTxt=s=>s.pb+' из '+s.slots;
+const fillCls=s=>{const p=fillP(s);return p<25?'lo':p>75?'hi':''};
+/* деньги: оценка потерь от простоя станции (по статистике аренд) */
+const RATE={'Метро':2.6,'Торговый центр':1.8,'Вокзал':2.2,'Кинотеатр':1.4,'Бар':1.1,'Ночной клуб':1.5,'Ресторан':.9,'Караоке':1,'Бизнес-центр':1.2,'Отель':.8,'Фитнес':.7};
+const LOSS={off:1,fill:.7,unload:.4,fault:.35};
+const revH=s=>Math.round((RATE[plOf(s).type]||.6)*150*s.slots/12);
+const lossH=t=>isOpen(t)&&LOSS[t.cat]?Math.round((t.mass||[t.sid]).reduce((a,id)=>a+revH(stById(id)),0)*LOSS[t.cat]):0;
+const lossSum=t=>Math.round(lossH(t)*Math.min(t.age,4320)/60*.7);
+const rub=n=>n.toLocaleString('ru')+' ₽';
+const openOf=s=>T.filter(t=>t.sid===s.id&&isOpen(t));
+const loadOf=e=>T.filter(t=>t.eng===e.id&&isOpen(t)).length;
+const dist=(s,e)=>e.x?Math.hypot(s.x-e.x,s.y-e.y)/55:0;
+function nearest(s){return ENG.filter(e=>e.reg===s.reg&&e.shift).map(e=>({e,km:dist(s,e),load:loadOf(e)})).sort((a,b)=>(a.km+a.load*.8)-(b.km+b.load*.8))}
+const who=()=>S.role==='kc'?PPL.kc.n:S.role==='lead'?PPL.lead.n:S.role==='eng'?engById(S.me).n:PPL.coord.n;
+function log(t,txt,w){t.log.push({min:0,who:w||who(),txt})}
+function note(txt,tid,page){N.unshift({t:txt,tid,page,u:1,w:'только что'});bellUpd()}
+function bellUpd(){const n=N.filter(x=>x.u).length,b=$('#bell');if(b)b.innerHTML=n?`<span class="bd">${n}</span>`:''}
+/* маршрутизация новой заявки по выбранной модели */
+function route(t,silent){const s=stOf(t),near=nearest(s)[0];
+ if(S.model==='B'){t.st='pool';log(t,'Отправлена на биржу: видят свободные техники рядом ('+nearest(s).length+')','Система');return 'на биржу заявок'}
+ if(S.model==='C'&&near){t.st='assigned';t.eng=near.e.id;addStop(near.e.id,{t:t.id},true);log(t,'Встроена в маршрут дня: '+near.e.n+', +'+Math.round(near.km*4+6)+' мин к маршруту','Система');return 'в маршрут: '+near.e.n}
+ t.st='coord';log(t,'Передана координатору: '+PPL[t.coord].n,'Система');return 'координатору '+PPL[t.coord].n}
+function setSt(t,st,txt,w){t.st=st;if(!isOpen(t))t.dur=t.age;log(t,txt||('Статус: '+STS[st]),w)}
+/* маршруты (модель В) */
+function addStop(eid,stop,urgent){const r=ROUTE[eid]||(ROUTE[eid]=[]);if(stop.t&&r.some(x=>x.t===stop.t))return;if(urgent){const i=r.findIndex(x=>!x.done);r.splice(i<0?r.length:i+1,0,stop)}else r.push(stop)}
+function buildRoutes(){ENG.filter(e=>e.reg==='Москва').forEach(e=>{ROUTE[e.id]=[]});
+ T.filter(t=>isOpen(t)&&t.eng&&ROUTE[t.eng]).forEach(t=>ROUTE[t.eng].push({t:t.id}));
+ ST.filter(s=>s.reg==='Москва').forEach(s=>{const p=fillP(s),need=p<25?'fill':p>75?'unload':s.trend<=-2&&p<50?'fill':s.trend>=2&&p>55?'unload':s.wash>=21?'wash':null;if(!need)return;
+  if(T.some(t=>t.sid===s.id&&isOpen(t)&&(t.cat===need||(need==='wash'&&t.cat==='to'))))return;
+  const e=ENG.filter(x=>x.reg==='Москва').filter(x=>x.shift).sort((a,b)=>dist(s,a)-dist(s,b))[0];
+  ROUTE[e.id].push({k:need,sid:s.id,n:need==='fill'?Math.round(s.slots*.6)-s.pb:need==='unload'?s.pb-Math.round(s.slots*.5):0,fc:p>=25&&p<=75})});
+ Object.keys(ROUTE).forEach(k=>{const e=engById(k);let x=e.x,y=e.y;const r=ROUTE[k],out=[];while(r.length){let bi=0,bd=1e9;r.forEach((st,i)=>{const s=st.t?stOf(tById(st.t)):stById(st.sid);const d=Math.hypot(s.x-x,s.y-y);if(d<bd){bd=d;bi=i}});const st=r.splice(bi,1)[0];const s=st.t?stOf(tById(st.t)):stById(st.sid);x=s.x;y=s.y;out.push(st)}ROUTE[k]=out})}
+const stopSt=st=>st.t?stOf(tById(st.t)):stById(st.sid);
+const STOPK={fill:['Пополнение','⬆'],unload:['Выгрузка','⬇'],wash:['Мойка','🧽']};
+
+/* ---------- оболочка ---------- */
+const ROLES={kc:'Оператор КЦ',coord:'Координатор',eng:'Техник',lead:'Руководитель сервиса'};
+const DISP={A:'Назначение заявок',B:'Биржа заявок',C:'Маршруты дня'};
+const MODELS={A:'Диспетчерская',B:'Биржа заявок',C:'Маршрут дня'};
+function sdNav(){const r=S.role,all=['kc','coord','eng','lead'];
+ return [['dash','Обзор',['coord','lead']],['tickets','Заявки',['kc','coord','lead']],['new','Новая заявка',['kc']],['disp',DISP[S.model],['coord','lead']],['app','Моя смена',['eng']],['mypb','Мои пауэрбанки',['eng']],['stations','Станции региона',['eng']],['stations','Станции',['kc','coord','lead']],['team','Техники и смены',['coord','lead']],['ot','Переработки',['lead']],['kpi','KPI и отчёты',['lead']],['settings','Настройки SLA',['lead']],['how','Как это работает',all]].filter(x=>x[2].includes(r))}
+function badge(k){const o=T.filter(isOpen);return k==='tickets'?o.filter(t=>S.role==='kc'?t.src==='КЦ':true).length:k==='disp'?(S.model==='B'?o.filter(t=>t.st==='pool').length:S.model==='A'?o.filter(t=>['coord','new'].includes(t.st)).length:0):k==='ot'?OT.filter(x=>x.st==='wait').length:0}
+const act=k=>S.page===k||(k==='tickets'&&S.page==='ticket')||(k==='stations'&&S.page==='station')||(k==='team'&&S.page==='eng');
+function navHtml(){const mi=(k,l,extra)=>`<div class="mi ${act(k)?'on':''}" onclick="A.go('${k}')">${l}${extra||''}</div>`,b=k=>{const n=badge(k);return n?` <span class="new">${n}</span>`:''};
+ const grp=(k,t,inner,newb)=>`<div class="grp" onclick="S.open.${k}=!S.open.${k};render()"><span>${t}${newb?' <span class="new">новое</span>':''}</span><span class="mut">${S.open[k]?'⌃':'⌄'}</span></div>${S.open[k]?inner:''}`;
+ return grp('sd','Service Desk',sdNav().map(x=>mi(x[0],x[1],b(x[0]))).join(''),1)}
+function render(){const m=$('#main'),top=m.scrollTop;
+ const r=$('#role');if(r)r.value=S.role;$$('#mseg button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.model));const q=$('#qrt');if(q)q.classList.toggle('on',S.qr);
+ $('#hello').textContent='Привет, '+who();$('#hrole').textContent=ROLES[S.role];
+ $('#nav').innerHTML=navHtml();
+ const ic={dash:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',tickets:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>',app:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
+ const tb=(k,t,i)=>`<div class="${act(k)?'on':''}" onclick="A.go('${k}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic[i||k]}</svg>${t}</div>`;
+ $('#tabbar').innerHTML=S.role==='eng'?tb('app','Моя смена','app')+tb('mypb','Пауэрбанки','tickets')+tb('stations','Станции','dash')+tb('how','Справка','more'):tb('dash','Обзор')+tb('tickets','Заявки')+`<div class="plus" onclick="A.go('new')">+</div>`+tb('app','Техник')+tb('more','Ещё');
+ app.classList.toggle('srcs',S.srcs);const sb=$('#sbt');if(sb)sb.classList.toggle('on',S.srcs);
+ m.innerHTML='<div class="page">'+(S.srcs?SRC_LEGEND():'')+(P[S.page]||P.dash)()+'</div>';
+ if(S._nav){m.scrollTop=0;S._nav=false}else m.scrollTop=top;bellUpd()}
+function layout(){app.classList.toggle('mobile',document.body.classList.contains('phoneview')||window.innerWidth<768);const pv=$('#pv');if(pv)pv.classList.toggle('on',document.body.classList.contains('phoneview'))}
+
+Object.assign(A,{
+ go(p,id,tab){if(p==='new'&&S.role!=='kc'&&S.role!=='lead'&&S.role!=='coord'){}S.page=p;S.id=id||null;S.tab=tab||'info';S.lim={};S._nav=true;if(p==='new')S.newT0=Date.now();render()},
+ role(r){if(r==='eng'&&!document.body.classList.contains('phoneview')){document.body.classList.add('phoneview');S._ap=1;layout()}else if(r!=='eng'&&S._ap){document.body.classList.remove('phoneview');S._ap=0;layout()}S.app.scr='home';S.role=r;S.page=r==='kc'?'new':r==='eng'?'app':r==='lead'?'dash':'disp';if(r==='kc')S.newT0=Date.now();S._nav=true;render()},
+ model(m){S.model=m;if(m==='C')buildRoutes();if(S.page==='disp'||S.page==='app'||S.page==='how')render();else render();A.toast('Модель работы: '+MODELS[m]+'. '+(m==='A'?'Заявки распределяет координатор.':m==='B'?'Заявки уходят на биржу техникам рядом.':'Система собирает маршруты дня.'))},
+ srcs(){S.srcs=!S.srcs;render();A.toast(S.srcs?'Метки показывают, что уже есть в админке, что нужно уточнить и что добавляет Service Desk':'Метки источников скрыты')},
+ phone(){document.body.classList.toggle('phoneview');layout();render()},
+ theme(){const d=getComputedStyle(app).getPropertyValue('--card').trim()!=='#fff';app.classList.toggle('dark',!d);app.classList.toggle('light',d)},
+ close(){$('#modal').className=''},
+ open(h,k){$('#dlg').innerHTML=h;$('#modal').className='on '+(k||'');$('#dlg').scrollTop=0},
+ toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(A._t);A._t=setTimeout(()=>e.style.display='none',3600)},
+ pick(g,v,el){F[g]=v;[...el.parentNode.children].forEach(b=>b.classList.remove('on'));el.classList.add('on');if(F._cb)F._cb(g,v)},
+ set(k,v){S[k]=v;render()},
+ flt(k,v,soft){S.flt[k]=v;S.lim={};if(soft&&$('#tbody'))$('#tbody').innerHTML=tBody();else render()},
+ more(k,n){S.lim[k]=(S.lim[k]||n)+n;render()},
+ bell(){A.open(`<h3>Уведомления</h3>${N.map((n,i)=>`<div class="nt ${n.u?'u':''}" onclick="A.nopen(${i})"><div>${n.t}</div><div class="mut sm">${n.w}</div></div>`).join('')||'<p class="mut">Пока пусто</p>'}<p class="mut sm">Те же уведомления приходят пушем в телефон и, по настройке, на почту.</p>`,'side')},
+ nopen(i){const n=N[i];n.u=0;A.close();if(n.tid)A.go('ticket',n.tid);else if(n.page)A.go(n.page);else render()},
+ find(q){q=q.trim().toLowerCase();const r=$('#fres');if(!r)return;if(q.length<2){r.innerHTML='';r.hidden=true;return}
+  const ts=T.filter(t=>String(t.id).includes(q)).slice(0,4).map(t=>`<div class="fr" onmousedown="A.go('ticket',${t.id})">${chip('Заявка','c-y')} <b>№${t.id}</b> <span class="mut sm">${CAT[t.cat].n} · ${plT(t).n}</span></div>`);
+  const ss=ST.filter(s=>(s.code+' '+plOf(s).n+' '+plOf(s).addr).toLowerCase().includes(q)).slice(0,5).map(s=>`<div class="fr" onmousedown="A.go('station',${s.id})">${chip('Станция','c-blue')} <b>${s.code}</b> <span class="mut sm">${plOf(s).n} · ${s.on?'в сети':'не в сети'} · ${fillTxt(s)}</span></div>`);
+  r.innerHTML=ts.concat(ss).join('')||'<div class="fr mut">Ничего не найдено</div>';r.hidden=false}
+});
+
+/* ===== 3. Экраны админки: обзор, заявки, карточка заявки, новая заявка, станции ===== */
+/* --- схема города --- */
+function mapSvg(o){o=o||{};const sts=(o.st||ST).filter(s=>s.reg==='Москва'),R=o.routes;let r='';
+ const bg=`<path d="M0 60 C300 120 600 0 1000 90" stroke="#b9d4ea" stroke-width="30" fill="none" opacity=".8"/>${[110,270,440,560].map(y=>`<line x1="0" y1="${y}" x2="1000" y2="${y+30}" stroke="var(--card)" stroke-width="9"/>`).join('')}${[180,350,540,690,880].map(x=>`<line x1="${x}" y1="0" x2="${x-40}" y2="600" stroke="var(--card)" stroke-width="9"/>`).join('')}<text x="440" y="215" font-size="15" fill="#999">Центр</text><text x="210" y="55" font-size="15" fill="#999">Север</text><text x="760" y="125" font-size="15" fill="#999">Восток</text><text x="330" y="580" font-size="15" fill="#999">Юг</text>`;
+ if(R)Object.keys(ROUTE).forEach(k=>{const e=engById(k);if(!e.shift||!ROUTE[k].length||(o.eng&&o.eng!==k))return;const pts=[[e.x,e.y]].concat(ROUTE[k].map(st=>{const s=stopSt(st);return[s.x,s.y]}));r+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${e.c}" stroke-width="4" stroke-opacity=".75" stroke-dasharray="9 6"/>`+ROUTE[k].map((st,i)=>{const s=stopSt(st);return `<circle cx="${s.x}" cy="${s.y}" r="11" fill="${st.done?e.c:'var(--card)'}" stroke="${e.c}" stroke-width="2.5"/><text x="${s.x}" y="${s.y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="${st.done?'#fff':'var(--tx)'}">${st.done?'✓':i+1}</text>`}).join('')});
+ const col=s=>!s.on?'#f5222d':fillP(s)<25||fillP(s)>75?'#fa8c16':'#52c41a';
+ const pins=sts.filter(s=>!R||!Object.values(ROUTE).some(rt=>rt.some(st=>stopSt(st)===s))).map(s=>{const op=openOf(s).length;return `<g style="cursor:pointer" onclick="A.go('station',${s.id})"><circle cx="${s.x}" cy="${s.y}" r="${o.sel===s.id?11:7}" fill="${col(s)}" stroke="var(--card)" stroke-width="2"><title>${esc(plOf(s).n)} · ${s.code}</title></circle>${op?`<text x="${s.x+9}" y="${s.y-7}" font-size="11" font-weight="700" fill="#a8071a">${op}</text>`:''}</g>`}).join('');
+ const engs=ENG.filter(e=>e.reg==='Москва'&&e.shift).map(e=>`<g><circle cx="${e.x}" cy="${e.y}" r="15" fill="${e.c}" stroke="var(--card)" stroke-width="3"/><text x="${e.x}" y="${e.y+4}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${e.n.split(' ').map(w=>w[0]).join('')}</text></g>`).join('');
+ return `<svg class="map" viewBox="0 0 1000 600" role="img" aria-label="Схема станций и техников, Москва">${bg}${r}${pins}${engs}</svg><div class="row sm mut" style="margin:6px 0 0"><span><i class="lg" style="background:#52c41a"></i>в норме</span><span><i class="lg" style="background:#fa8c16"></i>пустая или переполнена</span><span><i class="lg" style="background:#f5222d"></i>не в сети</span><span>цифра — открытые заявки</span><span>кружки с буквами — техники на смене</span></div>`}
+
+/* --- обзор --- */
+P.dash=()=>{const o=T.filter(isOpen),late=o.filter(t=>slaP(t)>1),wait=o.filter(t=>['new','coord','pool'].includes(t.st)),cl=T.filter(t=>!isOpen(t)&&t.st!=='cancel'),inSla=cl.filter(t=>slaP(t)<=1).length/cl.length,shift=ENG.filter(e=>e.shift);
+ const tile=(v,l,js,c)=>`<div class="box kpi" style="cursor:pointer" onclick="${js}"><b style="${c?'color:'+c:''}">${v}</b><span class="mut sm">${l}</span></div>`;
+ const days=[...Array(14)].map((_,i)=>13-i),cr=d=>T.filter(t=>Math.floor(t.age/1440)===d).length,clsd=d=>T.filter(t=>!isOpen(t)&&t.day===d).length,mx=Math.max(...days.map(d=>Math.max(cr(d),clsd(d))),1);
+ const bycat=Object.keys(CAT).map(k=>[k,T.filter(t=>t.cat===k&&t.age<30*1440).length]).sort((a,b)=>b[1]-a[1]),mc=bycat[0][1];
+ const risk=o.filter(t=>slaP(t)>=.8).sort((a,b)=>slaP(b)-slaP(a));
+ return `<h1>Обзор сервиса <span class="mut sm">${at(0)} · данные обновляются сами</span></h1>
+ <h2 style="margin-top:0">Сеть станций ${src('adm','Станции')} ${src('tz','заполнение')}</h2>
+ <div class="grid g5 k2">${tile(ST.length,'станций всего',"A.go('stations')")}${tile(ST.filter(s=>s.on).length,'в сети',"S.stf.st='';A.go('stations')",'var(--green)')}${tile(ST.filter(s=>!s.on).length,'не в сети',"S.stf.st='off';A.go('stations')",'var(--red)')}${tile(ST.filter(s=>fillP(s)>75).length,'переполнены (>75%)',"S.stf.st='hi';A.go('stations')",'var(--orange)')}${tile(ST.filter(s=>fillP(s)<25).length,'почти пустые (<25%)',"S.stf.st='lo';A.go('stations')",'var(--orange)')}</div>
+ ${(()=>{const l=o.filter(t=>lossH(t)),sm=l.reduce((a,t)=>a+lossH(t),0);return l.length?`<div class="loss big" style="cursor:pointer;margin-top:12px" onclick="S.flt.grp='open';S.tsort='loss';A.go('tickets')">Сейчас простаивают станции по ${l.length} заявкам — теряем ≈ <b>${rub(sm)} в час</b>. Такие заявки идут в очереди первыми. <span class="lnk">Открыть по потерям</span> ${src('tz','статистика аренд')}</div>`:''})()}
+ <h2>Заявки ${nw('Service Desk')}</h2>
+ <div class="grid g5 k2">${tile(o.length,'активных заявок',"S.flt.grp='open';A.go('tickets')")}${tile(wait.length,'ждут исполнителя',"S.flt.grp='wait';A.go('tickets')",wait.length?'var(--orange)':'')}${tile(late.length,'просрочены',"S.flt.grp='late';A.go('tickets')",late.length?'var(--red)':'')}${tile(Math.round(inSla*100)+'%','закрыто в срок за 30 дней',"A.go('kpi')")}${tile(shift.length+' из '+ENG.length,'техников на смене',"A.go('team')")}</div>
+ <div class="sm mut" style="margin-top:8px">Решено первой линией без выезда за 30 дней: <b>${Math.round(T.filter(t=>t.fl).length/Math.max(1,T.filter(t=>t.cat==='pb'&&!isOpen(t)).length)*100)}%</b> заявок «аренда не закрылась» ${src('new')}</div>
+ <div class="grid g2" style="margin-top:12px">
+  <div class="box"><h3>Где горит</h3>${risk.slice(0,5).map(t=>`<div class="task" style="cursor:pointer;padding:7px 0" onclick="A.go('ticket',${t.id})">${ageDot(t)}<div style="flex:1;min-width:0"><b>№${t.id}</b> ${CAT[t.cat].n}<div class="mut sm">${plT(t).n} · ${t.eng?engById(t.eng).n:'без исполнителя'}</div></div>${chip(slaSt(t)[0],slaSt(t)[1])}</div>`).join('')||'<p class="mut">Все заявки в норме.</p>'}</div>
+  <div class="box"><h3>Создано и закрыто за 14 дней</h3><div class="bars2">${days.map(d=>`<div><i style="height:${cr(d)/mx*100}%"></i><i class="f" style="height:${clsd(d)/mx*100}%"></i><span>${d===0?'сег.':d+'д'}</span></div>`).join('')}</div><div class="row sm mut" style="margin-top:22px"><span><i class="lg" style="background:var(--y)"></i>создано</span><span><i class="lg" style="background:var(--gray)"></i>закрыто</span></div></div>
+  <div class="box"><h3>Заявки по категориям, 30 дней</h3>${bycat.filter(x=>x[1]).map(([k,n])=>`<div class="row" style="flex-wrap:nowrap;margin:5px 0;cursor:pointer" onclick="S.flt.cat='${k}';S.flt.grp='all';A.go('tickets')"><span class="sm lnk" style="width:200px">${CAT[k].n}</span><div class="bar" style="flex:1"><i style="width:${n/mc*100}%"></i></div><b style="width:28px;text-align:right">${n}</b></div>`).join('')}</div>
+  <div class="box"><h3>Нагрузка техников сейчас ${src('adm','Сотрудники')} ${src('new','смены')}</h3>${ENG.map(e=>`<div class="row" style="flex-wrap:nowrap;margin:6px 0;cursor:pointer" onclick="A.go('eng','${e.id}')">${av(e)}<span class="sm" style="width:150px">${e.n}</span><span class="sm mut" style="width:110px">${e.shift?'на смене с '+e.shift:'не на смене'}</span><div class="bar" style="flex:1"><i style="width:${Math.min(100,loadOf(e)*25)}%;${loadOf(e)>=3?'background:var(--orange)':''}"></i></div><b style="width:20px;text-align:right">${loadOf(e)}</b></div>`).join('')}</div>
+  <div class="box"><h3>Станции по модели обслуживания ${src('tz')}</h3>${Object.keys(OWN).map(k=>{const n=ST.filter(s=>s.own===k).length;return `<div class="kv"><span style="min-width:280px">${OWN[k]}</span><b>${n}</b></div>`}).join('')}<p class="mut sm">Принадлежность приходит из платформы и показывается в каждой заявке.</p></div>
+  <div class="box"><h3>Регионы</h3><div class="tw"><table><tr><th>Регион</th><th>Открыто</th><th>Просрочено</th><th>В срок, 30 дн.</th></tr>${['Москва','Казань','Екатеринбург'].map(r=>{const ro=o.filter(t=>t.reg===r),rc=cl.filter(t=>t.reg===r);return `<tr class="cl" onclick="S.flt.reg='${r}';S.flt.grp='open';A.go('tickets')"><td>${r}</td><td>${ro.length}</td><td>${ro.filter(t=>slaP(t)>1).length}</td><td>${rc.length?Math.round(rc.filter(t=>slaP(t)<=1).length/rc.length*100)+'%':'—'}</td></tr>`}).join('')}</table></div></div>
+ </div>`};
+
+/* --- список заявок --- */
+function fltT(){const f=S.flt,q=f.q.trim().toLowerCase();return T.filter(t=>{if(f.grp==='open'&&!isOpen(t))return false;if(f.grp==='closed'&&isOpen(t))return false;if(f.grp==='wait'&&!['new','coord','pool'].includes(t.st))return false;if(f.grp==='late'&&!(isOpen(t)&&slaP(t)>1))return false;if(f.grp==='mine'&&t.src!=='КЦ')return false;
+ if(f.cat&&t.cat!==f.cat)return false;if(f.reg&&t.reg!==f.reg)return false;if(f.eng&&t.eng!==f.eng)return false;if(f.src&&t.src!==f.src)return false;if(f.sla&&slaSt(t)[0]!==f.sla)return false;
+ if(q&&!(String(t.id)+' '+plT(t).n+' '+stOf(t).code).toLowerCase().includes(q))return false;return true}).sort((a,b)=>(isOpen(b)-isOpen(a))||(S.tsort==='loss'?lossH(b)-lossH(a):0)||(slaP(b)-slaP(a)))}
+function tRow(t){const s=stOf(t),p=plOf(s),e=engById(t.eng),sp=slaP(t);return `<tr class="cl" onclick="A.go('ticket',${t.id})"><td>${ageDot(t)}<b>№${t.id}</b><div class="mut sm">${at(t.age)}</div></td><td>${CAT[t.cat].ic} ${CAT[t.cat].n}<div class="mut sm">${chip(t.src,t.src==='Телеметрия'?'c-blue':t.src==='QR'?'c-purple':'')}</div></td><td>${esc(p.n)}<div class="mut sm">станция ${s.code} · ${t.reg}</div></td><td>${stChip(t)}</td><td>${e?av(e)+' '+e.n:'<span class="mut">—</span>'}</td><td style="min-width:120px"><div class="bar"><i style="width:${Math.min(100,sp*100)}%;background:${sp>1?'var(--red)':sp>=.8?'var(--orange)':'var(--green)'}"></i></div><div class="sm ${sp>1?'red':'mut'}">${isOpen(t)?(sp>1?'просрочена на '+dur(tAge(t)-norm(t)):'осталось '+dur(norm(t)-tAge(t))):'закрыта за '+dur(tAge(t))}${t.fl?' · без выезда':''}</div>${lossH(t)?`<div class="sm" style="color:var(--orange)">теряем ≈ ${rub(lossH(t))} в час</div>`:''}</td></tr>`}
+function tCard(t){const s=stOf(t),e=engById(t.eng);return `<div class="kc ${slaP(t)>1?'late':''}" onclick="A.go('ticket',${t.id})"><div class="row" style="justify-content:space-between;flex-wrap:nowrap">${ageDot(t)}<b style="flex:1">№${t.id}</b>${av(e)}</div><div class="sm">${CAT[t.cat].ic} ${CAT[t.cat].n}</div><div class="mut sm">${esc(plOf(s).n)}</div><div class="row" style="margin-top:6px;gap:4px">${stChip(t)}${isOpen(t)&&slaP(t)>=.8?chip(slaSt(t)[0],slaSt(t)[1]):''}</div></div>`}
+function tBody(){const l=fltT(),k=S.lim.t||25;
+ if(S.tv==='board')return `<div class="kan">${COLS.map(([n,sts])=>{const c=l.filter(t=>sts.includes(t.st)),cl=n==='Закрыты';return `<div class="col"><h4><span>${n}</span><span class="mut">${c.length}</span></h4>${c.slice(0,cl?6:20).map(tCard).join('')||'<div class="mut sm" style="padding:4px">—</div>'}${c.length>(cl?6:20)?`<div class="mut sm" style="padding:4px">и ещё ${c.length-(cl?6:20)} — в списке</div>`:''}</div>`}).join('')}</div>`;
+ return `<div class="tw"><table><tr><th>Заявка</th><th>Категория</th><th>Станция</th><th>Статус</th><th>Исполнитель</th><th>Срок (SLA)</th></tr>${l.slice(0,k).map(tRow).join('')||'<tr><td colspan="6" class="mut" style="text-align:center;padding:24px">Заявок нет</td></tr>'}</table></div>${l.length>k?`<button class="btn g s" style="width:100%;margin-top:8px" onclick="A.more('t',25)">Показать ещё · осталось ${l.length-k}</button>`:''}<div class="mut sm" style="margin-top:8px">Показано ${Math.min(k,l.length)} из ${l.length}</div>`}
+P.tickets=()=>{const f=S.flt,sel=(k,opts)=>`<select style="width:auto" onchange="A.flt('${k}',this.value)">${opts.map(o=>`<option value="${o[0]}" ${f[k]===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>`;
+ return `<h1>Заявки <span class="mut sm">${fltT().length}</span><span class="sp"></span><button class="btn s" onclick="A.go('new')">＋ Новая заявка</button></h1>
+ <div class="row" style="margin-bottom:10px"><div class="seg">${[['open','Активные'],['wait','Ждут исполнителя'],['late','Просроченные'],['closed','Закрытые'],['all','Все']].map(x=>`<button class="${f.grp===x[0]?'on':''}" onclick="A.flt('grp','${x[0]}')">${x[1]}</button>`).join('')}</div></div>
+ <div class="row" style="margin-bottom:10px"><div class="seg"><button class="${S.tv==='list'?'on':''}" onclick="A.set('tv','list')">Список</button><button class="${S.tv==='board'?'on':''}" onclick="A.set('tv','board')">Доска</button></div><div class="seg"><button class="${S.tsort!=='loss'?'on':''}" onclick="A.set('tsort','sla')">Сначала срочные</button><button class="${S.tsort==='loss'?'on':''}" onclick="A.set('tsort','loss')">Сначала дорогие простои</button></div>
+ <input type="text" placeholder="№ заявки, станция или место" value="${esc(f.q)}" oninput="A.flt('q',this.value,1)" style="width:220px">
+ ${sel('cat',[['','Все категории']].concat(Object.keys(CAT).map(k=>[k,CAT[k].n])))}${sel('reg',[['','Все регионы'],['Москва','Москва'],['Казань','Казань'],['Екатеринбург','Екатеринбург']])}${sel('eng',[['','Все техники']].concat(ENG.map(e=>[e.id,e.n])))}${sel('src',[['','Все источники'],['КЦ','КЦ'],['Телеметрия','Телеметрия'],['Партнёр','Партнёр'],['План','План'],['Координатор','Координатор'],['Менеджер','Менеджер']])}${sel('sla',[['','Любой срок'],['в норме','в норме'],['риск просрочки','риск просрочки'],['просрочена','просрочена']])}</div>
+ <div class="row sm mut" style="margin-bottom:8px">Цвет — сколько заявка в очереди: ${['g','y','r','rr'].map(c=>`<span><span class="age ${c}"></span>${AGE_TXT[c]}</span>`).join(' ')}</div>
+ <div id="tbody">${tBody()}</div>`};
+
+/* --- карточка заявки --- */
+const PATH=['new','assigned','accepted','road','onsite','work','done','check','closed'];
+const PATHN={new:'Создана',assigned:'Назначена',accepted:'Принята',road:'В пути',onsite:'На объекте',work:'Ремонт',done:'Выполнена',check:'Проверка',closed:'Закрыта'};
+function pathIdx(t){const m={coord:0,pool:0,new:0,assigned:1,accepted:2,road:3,onsite:4,work:5,wait:5,esc:5,done:6,check:7,closed:8,auto:8,cancel:8};return m[t.st]}
+function tActions(t){const r=S.role,o=isOpen(t),b=[];
+ if(!o)return S.role==='lead'?[`<button class="btn g s" onclick="A.toast('Закрытые заявки меняет только администратор, изменение попадёт в журнал')">Изменить (администратор)</button>`]:[];
+ if(r==='coord'||r==='lead'){
+  if(['new','coord'].includes(t.st))b.push(`<button class="btn" onclick="A.assign(${t.id})">Назначить техника</button>`);
+  if(t.st==='pool')b.push(`<button class="btn" onclick="A.assign(${t.id})">Назначить, не дожидаясь биржи</button>`);
+  if(['assigned','accepted'].includes(t.st))b.push(`<button class="btn g" onclick="A.assign(${t.id})">Переназначить</button>`);
+  if(t.st==='esc')b.push(`<button class="btn" onclick="A.escSolve(${t.id})">Решить эскалацию</button>`);
+  if(['done','check'].includes(t.st))b.push(`<button class="btn" onclick="A.accept(${t.id})">Принять работу и закрыть</button><button class="btn g" onclick="A.reject(${t.id})">Вернуть на доработку</button>`);
+  if(t.st!=='esc')b.push(`<button class="btn g" onclick="A.esc(${t.id})">Эскалация</button>`);
+  b.push(`<button class="btn g" onclick="A.prio(${t.id})">Приоритет: ${t.prio}</button><button class="btn r" onclick="A.cancelT(${t.id})">Отменить</button>`)}
+ if(r==='kc')b.push(`<button class="btn g" onclick="A.notifyUser(${t.id})">Сообщить пользователю статус</button>`);
+ if(t.eng&&['assigned','accepted','road','onsite','work'].includes(t.st))b.push(`<button class="sim" onclick="A.simEng(${t.id})">▶ Имитировать: техник ${({assigned:'принял',accepted:'выехал',road:'на месте',onsite:'начал работы',work:'закончил'})[t.st]}</button>`);
+ if(CAT[t.cat].auto&&PRE.includes(t.st)&&t.cat==='off')b.push(`<button class="sim" onclick="A.tele('back',${t.sid})">▶ Имитировать: станция снова в сети</button>`);
+ return b}
+P.ticket=()=>{const t=tById(S.id);if(!t)return '<p>Заявка не найдена</p>';const s=stOf(t),p=plOf(s),e=engById(t.eng),sp=slaP(t),pi=pathIdx(t),c=CAT[t.cat];
+ const tl=PATH.map((k,i)=>`<div class="ps ${i<pi||(!isOpen(t)&&t.st!=='cancel')?'d':i===pi?'c':''}"><i></i><span>${PATHN[k]}</span></div>`).join('');
+ const photos=['before','after'].map(k=>{const ph=t.photos.filter(x=>x.k===k);return `<div><div class="sm mut" style="margin-bottom:4px">${k==='before'?'До работ':'После работ'}</div><div class="row">${ph.map(x=>`<div class="ph">${esc(x.l)}</div>`).join('')||'<div class="ph empty">нет фото</div>'}</div></div>`}).join('');
+ const hist=T.filter(x=>x.sid===s.id&&x.id!==t.id).sort((a,b)=>a.age-b.age).slice(0,4);
+ return `<h1><span class="back" onclick="A.go('tickets')">‹</span>${ageDot(t)}Заявка №${t.id} ${stChip(t)} ${isOpen(t)?chip(slaSt(t)[0],slaSt(t)[1]):''} ${t.prio!=='Обычный'?chip('Приоритет: '+t.prio,'c-red'):''}</h1>
+ <div class="mut sm" style="margin:-6px 0 10px">${c.ic} ${c.n}${t.sub?' · '+t.sub:''} · источник: ${t.src} · создана ${at(t.age)} · ${t.reg}</div>
+ <div class="pstep">${tl}</div>
+ ${t.st==='esc'?`<div class="alert a-r"><b>Требует эскалации:</b> ${esc(t.esc||'')}</div>`:''}${t.st==='wait'?`<div class="alert a-y"><b>Ожидание:</b> ${esc(t.wait||'')}</div>`:''}${t.st==='auto'?'<div class="alert a-g">Закрыто автоматически по данным платформы EnerGO: станция восстановилась до начала работ.</div>':''}${t.st==='pool'?`<div class="alert a-b">Заявка на бирже ${dur(t.age)}. Её видят свободные техники рядом: ${nearest(s).map(x=>x.e.n).join(', ')||'нет'}.</div>`:''}
+ <div class="row" style="margin:10px 0">${tActions(t).join('')}</div>
+ <div class="grid g2">
+  <div class="box"><h3>Что случилось</h3><p style="margin:0 0 8px">${esc(t.desc)}</p>${t.mass?`<div class="sm" style="margin-bottom:8px"><b>Станции в сбое:</b> ${t.mass.map(id=>{const x=stById(id);return `<span class="lnk" onclick="A.go('station',${id})">${x.code} ${esc(plOf(x).n)}</span>`}).join(', ')}</div>`:''}${t.fl?'<div class="alert a-g sm">Решено первой линией: станция видит пауэрбанк, аренда закрыта без выезда техника.</div>':''}${t.slot?kv('Слот',t.slot):''}${t.rent?kv('Аренда',`№${t.rent} ${src('adm','Аренды')}`):''}${t.phone?kv('Пользователь',t.phone+' <span class="mut sm">номер скрыт</span>'):''}${kv('Создал',t.log[0]?t.log[0].who:'—')}${kv('Координатор',PPL[t.coord].n)}
+   <h3 style="margin-top:12px">Принадлежность станции ${src('adm','Франшиза')} ${src('tz','обслуживающая организация')}</h3><div>${OWN[s.own]}</div></div>
+  <div class="box"><h3>Срок (SLA) ${src('new')}</h3>${lossH(t)?`<div class="loss">Станция простаивает: теряем ≈ <b>${rub(lossH(t))} в час</b>, уже ≈ ${rub(lossSum(t))} ${src('tz','статистика аренд')}</div>`:''}${kv('Норматив',c.h+' ч — '+c.n.toLowerCase())}${kv(isOpen(t)?'В работе':'Закрыта за',dur(tAge(t)))}${isOpen(t)?kv(sp>1?'Просрочена на':'Осталось',dur(Math.abs(norm(t)-tAge(t)))):''}<div class="bar" style="margin:8px 0"><i style="width:${Math.min(100,sp*100)}%;background:${sp>1?'var(--red)':sp>=.8?'var(--orange)':'var(--green)'}"></i></div><div class="sm mut">Цвет заявки: <span class="age ${ageCls(tAge(t))}"></span>${AGE_TXT[ageCls(tAge(t))]} в очереди. При 80% срока предупреждаем техника и координатора, при 100% — руководителя.</div>${sp>1&&isOpen(t)?`<label class="sm mut" style="display:block;margin-top:8px">Причина нарушения (выбирает техник)</label><select onchange="tById(${t.id}).slaWhy=this.value;A.toast('Причина сохранена в журнале нарушений')"><option>— выбрать —</option>${SLA_REASONS.map(x=>`<option ${t.slaWhy===x?'selected':''}>${x}</option>`).join('')}</select>`:''}</div>
+  <div class="box"><h3>Станция ${s.code} ${src('adm','Станции, Места')}</h3>${kv('Место',`<span class="lnk" onclick="A.go('station',${s.id})">${esc(p.n)}</span>`)}${kv('Адрес',esc(p.addr)+', '+p.zone)}${kv('Тип',STYPE[s.tp][0])}${kv('Связь',s.on?chip('в сети · '+s.last+' мин назад','c-green'):chip('не в сети · '+dur(s.last),'c-red'))}${kv('Заполнение',`<span class="fill ${fillCls(s)}"><i style="width:${fillP(s)}%"></i></span> ${fillTxt(s)} ${src('tz')}`)}${p.pass?kv('Доступ','нужен пропуск · '+p.hours):kv('Часы работы',p.hours)}
+   <h3 style="margin-top:12px">История станции ${nw()}</h3>${hist.map(x=>`<div class="sm lnk" style="padding:2px 0" onclick="A.go('ticket',${x.id})">№${x.id} · ${CAT[x.cat].n} · ${at(x.age).split(' ')[0]} · ${STS[x.st].toLowerCase()}</div>`).join('')||'<span class="mut sm">Других заявок не было</span>'}${hist.filter(x=>x.cat===t.cat).length>=2?`<div class="alert a-y sm">Повторяется: ${hist.filter(x=>x.cat===t.cat).length+1} заявки «${c.n}» по этой станции.</div>`:''}</div>
+  <div class="box"><h3>Исполнитель ${src('adm','Сотрудники')}</h3>${e?`<div class="row">${av(e,1)}<div><b>${e.n}</b><div class="mut sm">${e.reg}, ${e.zone}${e.fr?' · '+e.fr:''}</div><div class="mut sm">${e.shift?'на смене с '+e.shift:'не на смене'} · в работе ${loadOf(e)} · пауэрбанков на руках ${e.pb} ${src('tz')}</div></div></div>`:'<span class="mut">Не назначен</span>'}
+   <h3 style="margin-top:12px">Фотоотчёт ${src('new')}</h3><div class="grid g2">${photos}</div><div class="mut sm" style="margin-top:6px">Закрыть заявку без фото «до» и «после» нельзя. Фото хранятся в карточке станции.</div></div>
+ </div>
+ <div class="grid g2" style="margin-top:10px">
+  <div class="box"><h3>Переписка по заявке ${src('new')}</h3>${t.com.map(m=>`<div class="msg ${m.who===who()?'me':''}"><b class="sm">${esc(m.who)}</b><div>${esc(m.t)}</div></div>`).join('')||'<p class="mut sm">Сообщений нет. Переписка заменяет чаты в Telegram и хранится в заявке.</p>'}<div class="row" style="flex-wrap:nowrap;margin-top:8px"><input type="text" id="cm" placeholder="Сообщение. @ — позвать коллегу" onkeydown="if(event.key==='Enter')A.com(${t.id})"><button class="btn s" onclick="A.com(${t.id})">Отправить</button></div></div>
+  <div class="box"><h3>Журнал действий ${src('new')}</h3><div class="feed">${t.log.slice().reverse().map(l=>`<div class="fe"><div>${esc(l.txt)}</div><div class="mut sm">${esc(l.who)} · ${l.min?at(l.min):'только что'}</div></div>`).join('')}</div><div class="mut sm">Каждое действие записывается: кто, когда, что изменил. Удалить запись нельзя.</div></div>
+ </div>`};
+
+/* --- новая заявка (оператор КЦ) --- */
+P.new=()=>{if(!F.nt)F.nt={code:'',cat:'',rent:null,slot:'',desc:'',shot:false};const f=F.nt,s=stByCode(f.code);
+ const ex=ST.filter(x=>x.reg==='Москва').slice(0,4);
+ let sb='';if(s){const p=plOf(s),op=openOf(s),rs=rentsOf(s);
+  sb=`<div class="box" style="margin-top:8px"><div class="row" style="justify-content:space-between"><b>${esc(p.n)}</b>${s.on?chip('в сети','c-green'):chip('не в сети','c-red')}</div><div class="mut sm">${esc(p.addr)} · ${p.zone} · ${STYPE[s.tp][0]} · заполнение ${fillTxt(s)}</div><div class="sm" style="margin-top:4px">${OWN[s.own]}</div>
+  ${op.length?`<div class="alert a-y sm" style="margin-bottom:0">По станции уже есть активная заявка: <span class="lnk" onclick="A.go('ticket',${op[0].id})">№${op[0].id} «${CAT[op[0].cat].n}»</span>, ${STS[op[0].st].toLowerCase()}. Можно объединить, создать отдельную или отменить.</div>`:'<div class="alert a-g sm" style="margin-bottom:0">Активных заявок по станции нет — дубля не будет.</div>'}</div>
+  <label>2. Аренда пользователя <span class="srct">из админки · Аренды</span></label>${rs.map((r,i)=>`<div class="opt ${f.rent===r.id?'on':''}" onclick="F.nt.rent=${r.id};F.nt.slot='${r.slot}';render()"><b>№${r.id}</b> · ${r.phone} · ${r.pb} · слот ${r.slot} · ${r.start}–${r.end} ${chip(r.st,r.st==='Активна'?'c-orange':'')}${i===0?' <span class="sm" style="color:var(--blue)">похоже, эта: вернули, а аренда идёт</span>':''}</div>`).join('')}<div class="opt ${f.rent===0?'on':''}" onclick="F.nt.rent=0;render()">Без аренды</div>`}
+ const sec=Math.round((Date.now()-(S.newT0||Date.now()))/1000);
+ return `<h1>Новая заявка <span class="mut sm">оператор КЦ · цель — не больше 120 секунд на заявку</span><span class="sp"></span><span class="chip c-y" id="ntimer">⏱ ${sec} сек</span></h1>
+ <div class="grid g2"><div>
+ <label class="lb">1. Номер станции ${src('adm','Станции')}</label><input type="text" id="nt_code" value="${esc(f.code)}" placeholder="6 цифр с наклейки на станции" oninput="F.nt.code=this.value.trim();if(stByCode(F.nt.code)||F.nt.code.length===0){render();setTimeout(()=>{const i=$('#nt_code');i.focus();i.setSelectionRange(99,99)},0)}" style="font-size:16px;padding:11px">
+ ${!s?`<div class="sm mut" style="margin-top:6px">Попробуйте: ${ex.map(x=>`<span class="chip lnk" onclick="F.nt.code='${x.code}';render()">${x.code}</span>`).join(' ')}${f.code.length>=6?' <span style="color:var(--red)">Станция с таким номером не найдена</span>':''}</div>`:''}${sb}
+ ${s?`<label class="lb">3. Что случилось</label><div class="seg">${Object.keys(CAT).map(k=>`<button class="${f.cat===k?'on':''}" onclick="F.nt.cat='${k}';F.nt.desc=F.nt.desc||CAT['${k}'].s;render()">${CAT[k].ic} ${CAT[k].n}</button>`).join('')}</div>`:''}
+ ${s&&f.cat==='pb'&&f.rent?(()=>{const r=rentsOf(s).find(x=>x.id===f.rent),act=r&&r.st==='Активна';return `<div class="rc"><b>Удалённая проверка</b> ${src('tz','статус слота и закрытие аренды')}<div class="sm" style="margin:4px 0 8px">${act?`Станция видит пауэрбанк ${r.pb} в слоте ${r.slot} с 12:58. Аренда не закрылась из-за сбоя связи — выезд не нужен.`:'Аренда уже завершена. Уточните у пользователя, что не так.'}</div>${act?`<button class="btn s" onclick="A.firstLine()">Закрыть аренду и вернуть деньги — без выезда</button> <span class="mut sm">или создайте заявку ниже, если пользователь не согласен</span>`:''}</div>`})():''}
+ ${s&&f.cat?`<label class="lb">4. Детали</label><div class="grid g2"><div><label class="sm mut">Слот</label><input type="text" value="${esc(f.slot)}" oninput="F.nt.slot=this.value"></div><div><label class="sm mut">Скриншот карточки станции</label><button class="btn g" style="width:100%" onclick="F.nt.shot=true;render()">${f.shot?'✓ Скриншот приложен':'📎 Приложить'}</button></div></div><label class="sm mut" style="display:block;margin-top:8px">Описание${f.cat==='other'?' (обязательно)':''}</label><textarea oninput="F.nt.desc=this.value">${esc(f.desc)}</textarea>`:''}
+ </div><div>
+ <div class="box"><h3>Заполнится автоматически ${src('new')}</h3>${s&&f.cat?`${kv('Регион',s.reg+', '+s.zone)}${kv('Норматив SLA',CAT[f.cat].h+' ч')}${kv('Закрыть до',(()=>{const d=new Date(NOW.getTime()+CAT[f.cat].h*3600000);return pad(d.getDate())+'.'+pad(d.getMonth()+1)+' '+pad(d.getHours())+':'+pad(d.getMinutes())})())}${kv('Приоритет',f.cat==='off'||f.cat==='pb'?'Высокий':'Обычный')}${kv('Куда уйдёт',S.model==='A'?'координатору '+PPL[coordOf(s.reg)].n:S.model==='B'?'на биржу техникам рядом':'в маршрут ближайшего техника')}${kv('Проверка',(CAT[f.cat].chk?'координатор проверит работу':'закроется после фото'))}`:'<p class="mut sm">Введите номер станции и выберите, что случилось. Регион, срок, приоритет и исполнитель подставятся сами.</p>'}</div>
+ <div class="box" style="margin-top:10px"><h3>Что система делает за оператора</h3><ul class="cl sm"><li>Номер станции проверяется по базе — опечатка невозможна.</li><li>Аренду и слот не надо искать в админке — они рядом.</li><li>Дубли видно до создания.</li><li>Срок и исполнитель назначаются сами.</li></ul></div>
+ <button class="btn big" style="margin-top:12px" ${s&&f.cat?'':'disabled'} onclick="A.createT()">Создать заявку</button></div></div>`};
+
+/* --- станции (раздел админки + обслуживание) --- */
+function fltS(){const f=S.stf,q=f.q.toLowerCase();return ST.filter(s=>(!f.reg||s.reg===f.reg)&&(!f.st||(f.st==='off'?!s.on:f.st==='lo'?fillP(s)<25:f.st==='hi'?fillP(s)>75:f.st==='wash'?s.wash>=21:f.st==='open'?openOf(s).length:true))&&(!q||(s.code+' '+plOf(s).n).toLowerCase().includes(q)))}
+P.stations=()=>{const f=S.stf,l=fltS();
+ return `<h1>Станции <span class="mut sm">${l.length}</span></h1><div class="stub">Раздел админки. Колонки слева — как сейчас; справа ${nw('Service Desk')} — заполнение, заявки и мойка.</div>
+ <div class="row" style="margin-bottom:10px"><input type="text" placeholder="Искать по коду или месту" value="${esc(f.q)}" oninput="S.stf.q=this.value;render();setTimeout(()=>{const i=document.querySelector('#main input');i.focus();i.setSelectionRange(99,99)},0)" style="width:220px"><div class="seg">${[['','Все'],['off','Не в сети'],['lo','Почти пустые'],['hi','Переполнены'],['open','С заявками'],['wash','Пора мыть']].map(x=>`<button class="${f.st===x[0]?'on':''}" onclick="S.stf.st='${x[0]}';render()">${x[1]}</button>`).join('')}</div><select style="width:auto" onchange="S.stf.reg=this.value;render()">${[['','Все регионы'],['Москва','Москва'],['Казань','Казань'],['Екатеринбург','Екатеринбург']].map(o=>`<option value="${o[0]}" ${f.reg===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select><span class="mut sm">⤓ Выгрузить · ☰ Колонки</span></div>
+ <div class="tw"><table><tr><th>Код</th><th>Место</th><th>Последний ответ</th><th>Франшиза</th><th>Слоты</th><th>Тип</th><th>Заводской ID</th><th class="nwc">Заполнение ${src('tz')}</th><th class="nwc">Заявки</th><th class="nwc">Мойка ${src('new')}</th></tr>
+ ${l.map(s=>{const p=plOf(s),op=openOf(s);return `<tr class="cl" onclick="A.go('station',${s.id})"><td>${s.on?'<span class="live"></span>':'<span class="dot r"></span>'} ${s.code}</td><td>${esc(p.n)}</td><td>${s.on?s.last+' мин назад':'<span class="red">'+dur(s.last)+' назад</span>'}</td><td>${s.own[1]==='f'||s.own[0]==='f'?(s.reg==='Казань'?'Волга-Заряд':'Урал Энерджи'):'EnerGO'}</td><td>${s.slots}</td><td class="sm">${STYPE[s.tp][0]}</td><td class="sm mut">${s.fid}</td><td><span class="fill ${fillCls(s)}"><i style="width:${fillP(s)}%"></i></span> <span class="sm">${fillTxt(s)}</span></td><td>${op.length?chip(op.length+' откр.','c-orange'):'<span class="mut">—</span>'}</td><td class="sm ${s.wash>=21?'red':''}">${s.wash} дн. назад</td></tr>`}).join('')}</table></div>`};
+P.station=()=>{const s=stById(S.id),p=plOf(s),op=openOf(s),hist=T.filter(t=>t.sid===s.id&&!isOpen(t)).sort((a,b)=>a.age-b.age),tab=S.tab==='info'?'svc':S.tab;
+ const tabs=[['svc','Обслуживание','new'],['gen','Общая информация','adm'],['pb','Пауэрбанки','adm'],['load','Загрузка','tz']];
+ let b='';
+ if(tab==='gen')b=`<div class="grid g2"><div class="box">${kv('Код',s.code)}${kv('Заводской id',s.fid)}${kv('ICCID',s.iccid)}${kv('Последний ответ',s.on?s.last+' мин назад':dur(s.last)+' назад')}${kv('Тип станции',STYPE[s.tp][0])}${kv('Всего слотов',s.slots)}${kv('План',TARIFF)}</div><div class="box">${kv('Место',esc(p.n))}${kv('Адрес',esc(p.addr))}${kv('Компания',esc(p.co))}${kv('Дата монтажа',p.mount)}${kv('Рабочие часы',p.hours)}${kv('Нужен пропуск',p.pass?'Да':'Нет')}${kv('Принадлежность',OWN[s.own])}</div></div>`;
+ if(tab==='pb'){const st=['ready','ready','ready','in use','hold','ready','Defective'];b=`<div class="tw"><table><tr><th>Слот</th><th>Заводской ID</th><th>Статус</th><th>Заряд</th></tr>${[...Array(s.slots)].map((_,i)=>i<s.pb?`<tr><td>${i+1}</td><td>ENG${48000+s.id%900+i}</td><td>${chip(st[i%7],st[i%7]==='Defective'?'c-red':'c-green')}</td><td>${[100,92,78,64,100,88,12][i%7]}%</td></tr>`:`<tr><td>${i+1}</td><td class="mut">— свободен</td><td></td><td></td></tr>`).join('')}</table></div><p class="mut sm">Статусы пауэрбанков — из админки: ready, in use, hold, maintenance (у техника), Defective, Damage, Lost.</p>`}
+ if(tab==='load'){const h=[...Array(24)].map((_,i)=>Math.max(1,Math.round((i>7&&i<23?40:6)+20*Math.sin((i-6)/3)+(s.id%13))));const mx=Math.max(...h);b=`<div class="box"><h3>Выдачи пауэрбанков по часам, среднее за 4 недели</h3><div class="bars">${h.map((v,i)=>`<div style="height:${v/mx*100}%"><span>${i%3?'':i}</span></div>`).join('')}</div><div style="height:22px"></div><p class="mut sm">Пик — вечер. По этим данным маршрут дня планирует пополнение до пика, а не после жалобы.</p></div><div class="box" style="margin-top:10px"><h3>Прогноз заполнения</h3>${kv('Сейчас',fillTxt(s)+' ('+fillP(s)+'%)')}${kv('Тренд',s.trend<0?'пустеет: −'+(-s.trend)+' в час в пиковые часы':s.trend>0?'наполняется: +'+s.trend+' в час':'стабильно')}${kv('Прогноз',s.trend<=-2?'опустеет завтра к 14:00':s.trend>=2?'переполнится завтра к 18:00':'в норме')}</div>`}
+ if(tab==='svc')b=`<div class="grid g2"><div class="box"><h3>Открытые заявки</h3>${op.map(t=>`<div class="task" style="cursor:pointer;padding:7px 0" onclick="A.go('ticket',${t.id})">${ageDot(t)}<div style="flex:1"><b>№${t.id}</b> ${CAT[t.cat].n}<div class="mut sm">${STS[t.st]} · ${t.eng?engById(t.eng).n:'без исполнителя'}</div></div></div>`).join('')||'<p class="mut sm">Нет</p>'}<button class="btn s" style="margin-top:8px" onclick="F.nt={code:'${s.code}',cat:'',rent:null,slot:'',desc:'',shot:false};A.go('new')">＋ Заявка по станции</button></div>
+  <div class="box"><h3>Мойка и ТО</h3>${kv('Последняя мойка',s.wash+' дн. назад')}${kv('Норма',(S._washN||21)+' дн.')}${s.wash>=21?'<div class="alert a-y sm">Пора мыть: срок превышен. Заявка на мойку создаётся по графику автоматически.</div>':'<div class="alert a-g sm">В графике.</div>'}${kv('Последнее ТО','12 дн. назад')}</div>
+  <div class="box" style="grid-column:1/-1"><h3>История обслуживания · ${hist.length}</h3>${hist.length>=3&&hist.filter(t=>t.cat==='fault').length>=2?'<div class="alert a-r sm">Две и более поломки за месяц — стоит проверить станцию целиком.</div>':''}<div class="tw"><table><tr><th>Заявка</th><th>Когда</th><th>Категория</th><th>Исполнитель</th><th>За сколько</th><th>Фото</th></tr>${hist.slice(0,10).map(t=>`<tr class="cl" onclick="A.go('ticket',${t.id})"><td>${ageDot(t)}№${t.id}</td><td>${at(t.age)}</td><td>${CAT[t.cat].n}</td><td>${t.eng?engById(t.eng).n:'<span class="mut">закрыта автоматически</span>'}</td><td>${dur(tAge(t))} ${slaP(t)>1?chip('просрочена','c-red'):''}</td><td>${t.photos.length?'📷 '+t.photos.length:'—'}</td></tr>`).join('')||'<tr><td colspan="6" class="mut">Пока пусто</td></tr>'}</table></div></div></div>`;
+ return `<h1><span class="back" onclick="A.go('stations')">‹</span>Станция ${s.code} ${s.on?chip('в сети','c-green'):chip('не в сети · '+dur(s.last),'c-red')} ${chip('заполнение '+fillP(s)+'%',fillP(s)<25||fillP(s)>75?'c-orange':'')}</h1><div class="mut sm" style="margin:-6px 0 6px">${esc(p.n)} · ${esc(p.addr)} · ${p.zone}</div>
+ <div class="tabs">${tabs.map(x=>`<div class="tab ${tab===x[0]?'on':''}" onclick="A.go('station',${s.id},'${x[0]}')">${x[1]} ${src(x[2])}</div>`).join('')}</div>${b}`};
+
+/* ===== 4. Действия и экраны координатора, руководителя ===== */
+Object.assign(A,{
+ assign(id){const t=tById(id),s=stOf(t),list=nearest(s).concat(ENG.filter(e=>e.reg===s.reg&&!e.shift).map(e=>({e,km:dist(s,e),load:loadOf(e),off:1})));
+  A.open(`<h3>Назначить техника · №${t.id}</h3><div class="mut sm" style="margin-top:-6px">${CAT[t.cat].n} · ${esc(plT(t).n)}</div>${list.map((x,i)=>`<div class="opt" onclick="A.assignTo(${id},'${x.e.id}')"><div class="row" style="flex-wrap:nowrap">${av(x.e)}<div style="flex:1"><b>${x.e.n}</b>${i===0&&!x.off?' '+chip('рекомендуем','c-green'):''}<div class="mut sm">${x.off?'не на смене':(x.e.x?x.km.toFixed(1)+' км · ':'')+'в работе '+x.load+' · пауэрбанков на руках '+x.e.pb}${x.e.fr?' · '+x.e.fr:''}</div></div></div></div>`).join('')||'<p class="mut">В регионе нет техников</p>'}<p class="mut sm">Рекомендация учитывает расстояние до станции и текущую загрузку.</p>${btns(cancel)}`)},
+ assignTo(id,eid){const t=tById(id),e=engById(eid);t.eng=eid;setSt(t,'assigned','Назначен техник: '+e.n);if(S.model==='C')addStop(eid,{t:id},true);note('Вам назначена заявка №'+id+' — '+e.n,id);A.close();render();A.toast(e.n+' получил пуш-уведомление о заявке №'+id)},
+ accept(id){const t=tById(id);if(!t.photos.some(p=>p.k==='after'))return A.toast('Нет фото «после» — принять работу нельзя');setSt(t,'closed','Работа проверена, заявка закрыта');t.dur=t.age;S._stamp=id;A.toast('Заявка закрыта. История станции и KPI техника обновлены, КЦ получил уведомление');render()},
+ reject(id){F={why:''};A.open(`<h3>Вернуть на доработку</h3><label>Что исправить</label><textarea id="rj">Нет фото итогового состояния станции.</textarea>${btns(`<button class="btn" onclick="A.rejectS(${id})">Вернуть технику</button>`,cancel)}`)},
+ rejectS(id){const t=tById(id),m=$('#rj').value.trim();t.com.push({who:who(),t:'На доработку: '+m});setSt(t,'work','Возвращена на доработку: '+m);A.close();render();A.toast('Заявка вернулась технику')},
+ esc(id){F={r:ESC_REASONS[0]};A.open(`<h3>Эскалация · №${id}</h3><label>Причина</label>${seg('r',ESC_REASONS,F.r)}<label>Что уже сделано</label><textarea id="es_d">Перезагрузил станцию, проверил питание.</textarea><p class="mut sm">Заявка уйдёт руководителю сервиса, он получит уведомление.</p>${btns(`<button class="btn" onclick="A.escS(${id})">Эскалировать</button>`,cancel)}`)},
+ escS(id){const t=tById(id);t.esc=F.r;setSt(t,'esc','Эскалация: '+F.r+'. '+$('#es_d').value);note('Эскалация по заявке №'+id+': '+F.r,id);A.close();render();A.toast('Руководитель сервиса получил эскалацию')},
+ escSolve(id){const t=tById(id);F={d:'reassign'};A.open(`<h3>Решить эскалацию · №${id}</h3><div class="alert a-r sm">${esc(t.esc)}</div>${seg('d',[['Переназначить','reassign'],['Ждать запчасти','wait'],['Вернуть технику','back']],'reassign')}${btns(`<button class="btn" onclick="A.escDo(${id})">Применить</button>`,cancel)}`)},
+ escDo(id){const t=tById(id);A.close();if(F.d==='reassign')return A.assign(id);if(F.d==='wait'){t.wait='Ожидание запчастей';setSt(t,'wait','Решение по эскалации: ждём запчасти')}else setSt(t,'work','Решение по эскалации: продолжить работы');render()},
+ prio(id){const t=tById(id);t.prio=t.prio==='Обычный'?'Высокий':t.prio==='Высокий'?'Критический':'Обычный';log(t,'Приоритет: '+t.prio);render()},
+ cancelT(id){F={r:'Создана по ошибке'};A.open(`<h3>Отменить заявку №${id}</h3><label>Причина (обязательно)</label>${seg('r',['Создана по ошибке','Дубль','Работы не нужны','Невозможно выполнить'],F.r)}${btns(`<button class="btn r" onclick="A.cancelS(${id})">Отменить заявку</button>`,cancel)}`)},
+ cancelS(id){const t=tById(id);setSt(t,'cancel','Отменена: '+F.r);A.close();render();A.toast('Заявка отменена, причина сохранена')},
+ notifyUser(id){const t=tById(id);log(t,'Пользователю отправлено СМС о статусе заявки');render();A.toast('Пользователь получил СМС: «Заявка №'+id+' в работе, решим до '+at(-(norm(t)-t.age)).replace('сегодня ','').replace('вчера ','')+'»')},
+ com(id){const i=$('#cm'),v=i.value.trim();if(!v)return;const t=tById(id);t.com.push({who:who(),t:v});const m=v.match(/@(\S+)/);if(m)note(who()+' позвал(а) вас в заявку №'+id,id);log(t,'Сообщение в переписке');render()},
+ simEng(id){const t=tById(id),e=engById(t.eng),nx={assigned:['accepted','Принял заявку'],accepted:['road','В пути'],road:['onsite','На объекте, геометка совпала'],onsite:['work','Фото «до», начал работы'],work:['done','Фото «после», работы выполнены']}[t.st];
+  if(t.st==='onsite')t.photos.push({k:'before',l:'Общий вид'});if(t.st==='work'){t.photos.push({k:'after',l:'Итог'});t.com.push({who:e.n,t:'Сделано, станция работает.'})}
+  setSt(t,nx[0],nx[1],e.n);if(nx[0]==='done'&&!CAT[t.cat].chk){setSt(t,'closed','Закрыта после фотоотчёта (проверка для этой категории не нужна)','Система')}else if(nx[0]==='done')setSt(t,'check','Ждёт проверки координатором','Система');render()},
+ createT(){const f=F.nt,s=stByCode(f.code);if(f.cat==='other'&&!f.desc.trim())return A.toast('Для категории «Другое» нужно описание');
+  const t=add({cat:f.cat,sid:s.id,src:'КЦ',age:0,desc:f.desc||CAT[f.cat].s,slot:f.slot||null,rent:f.rent||null,phone:f.rent?rentsOf(s).find(r=>r.id===f.rent).phone:null,prio:f.cat==='off'||f.cat==='pb'?'Высокий':'Обычный'});
+  log(t,'Создала заявку по звонку пользователя',PPL.kc.n);const where=route(t);const sec=Math.round((Date.now()-(S.newT0||Date.now()))/1000);F.nt=null;
+  note('Новая заявка №'+t.id+' — '+CAT[t.cat].n,t.id);A.go('ticket',t.id);A.toast('Заявка №'+t.id+' создана за '+sec+' сек и ушла '+where)},
+ /* события телеметрии */
+ teleMenu(){const off=ST.filter(s=>s.on&&s.reg==='Москва'),bad=ST.filter(s=>!s.on);A.open(`<h3>⚡ Событие телеметрии</h3><div class="opt" onclick="A.mass()"><b>⚠ Массовый сбой</b><div class="mut sm">4 станции в метро ушли из сети за 5 минут — одна заявка вместо четырёх</div></div><p class="mut sm" style="margin-top:-6px">Заявки создаются сами по данным станций, без звонка в КЦ.</p>${S.srcs?'<p>'+src('tz','события телеметрии')+'</p>':''}
+  <div class="opt" onclick="A.tele('off',${off[6].id})"><b>📡 Станция ушла из сети</b><div class="mut sm">${esc(plOf(off[6]).n)} · ${off[6].code}</div></div>
+  <div class="opt" onclick="A.tele('empty',${off[10].id})"><b>⬆ Станция почти пустая</b><div class="mut sm">${esc(plOf(off[10]).n)} · ${off[10].code}</div></div>
+  <div class="opt" onclick="A.tele('full',${off[15].id})"><b>⬇ Станция переполнена</b><div class="mut sm">${esc(plOf(off[15]).n)} · ${off[15].code}</div></div>
+  ${bad.map(s=>`<div class="opt" onclick="A.tele('back',${s.id})"><b>✓ Станция снова в сети</b><div class="mut sm">${esc(plOf(s).n)} · ${s.code} · заявка закроется сама, если техник ещё не на месте</div></div>`).join('')}${btns(cancel)}`)},
+ tele(k,sid){const s=stById(sid);A.close();
+  if(k==='back'){s.on=true;s.last=1;const op=T.filter(t=>t.sid===sid&&t.cat==='off'&&isOpen(t));if(!op.length){render();return A.toast('Станция снова в сети')}
+   const t=op[0];if(PRE.includes(t.st)){setSt(t,'auto','Закрыта автоматически: станция восстановила связь до начала работ','Система');t.dur=t.age;if(S.model==='C'&&t.eng&&ROUTE[t.eng])ROUTE[t.eng]=ROUTE[t.eng].filter(x=>x.t!==t.id);note('Заявка №'+t.id+' закрыта автоматически: станция снова в сети',t.id);render();return A.toast('Станция '+s.code+' снова в сети — заявка №'+t.id+' закрыта автоматически, техник и КЦ уведомлены')}
+   log(t,'Станция снова в сети, но техник уже на месте — автозакрытие не применяется','Система');render();return A.toast('Техник уже на месте — заявку закроет он после проверки')}
+  const cat={off:'off',empty:'fill',full:'unload'}[k];if(k==='off'){s.on=false;s.last=31}if(k==='empty')s.pb=1;if(k==='full')s.pb=s.slots;
+  const t=add({cat,sid,src:'Телеметрия',age:0,desc:k==='off'?'Станция не выходит на связь больше 30 минут.':k==='empty'?'Осталось '+s.pb+' из '+s.slots+' пауэрбанков.':'Заполнение 100%: вернуть пауэрбанк некуда.'});
+  log(t,'Создана автоматически: '+(k==='off'?'нет связи больше 30 минут':k==='empty'?'заполнение меньше 25%':'заполнение больше 75%'),'Система');const where=route(t);
+  note('Новая заявка из телеметрии: '+CAT[cat].n+', '+plOf(s).n,t.id);render();A.toast('⚡ '+plOf(s).n+': '+CAT[cat].n.toLowerCase()+'. Заявка №'+t.id+' создана сама и ушла '+where)},
+ firstLine(){const f=F.nt,s=stByCode(f.code),r=rentsOf(s).find(x=>x.id===f.rent);const t=add({cat:'pb',sid:s.id,src:'КЦ',age:0,desc:'Пользователь вернул пауэрбанк, аренда не закрылась.',slot:r.slot,rent:r.id,phone:r.phone,fl:1});log(t,'Удалённая проверка: станция видит '+r.pb+' в слоте '+r.slot,'Система');setSt(t,'closed','Решено первой линией: аренда закрыта, деньги возвращены, выезд не нужен',PPL.kc.n);t.dur=2;const sec=Math.round((Date.now()-(S.newT0||Date.now()))/1000);F.nt=null;A.go('ticket',t.id);A.toast('Решено за '+sec+' сек без выезда техника. Пользователь получил СМС о возврате')},
+ mass(){A.close();const ms=ST.filter(s=>s.on&&plOf(s).type==='Метро').slice(0,4);if(ms.length<3)return A.toast('Массовый сбой уже показан: верните станции в сеть через «⚡ Событие телеметрии»');ms.forEach(s=>{s.on=false;s.last=5});const t=add({cat:'off',sid:ms[0].id,src:'Телеметрия',age:0,mass:ms.map(s=>s.id),prio:'Критический',desc:'Массовый сбой: '+ms.length+' станции в метро не в сети с 13:35. Похоже на отключение питания или связи на линии.'});log(t,'Система объединила '+ms.length+' события «не в сети» за 5 минут в один инцидент','Система');log(t,'Эскалация по критичности: массовый отказ — уведомлён руководитель сервиса','Система');const w=route(t);note('Массовый сбой: '+ms.length+' станции в метро не в сети',t.id);A.go('ticket',t.id);A.toast('⚠ Массовый сбой: одна заявка №'+t.id+' вместо '+ms.length+', руководитель уведомлён. Ушла '+w)},
+ /* биржа и маршруты */
+ poolTake(id,eid){const t=tById(id),e=engById(eid);t.eng=eid;setSt(t,'accepted','Взял с биржи: '+e.n+' (был ближе всех)',e.n);render();A.toast(e.n+' взял заявку №'+id+' с биржи')},
+ rebuild(){buildRoutes();render();A.toast('Маршруты пересобраны по свежей телеметрии и прогнозу')},
+ approve(){S.appr=true;render();A.toast('Маршруты утверждены и отправлены техникам в приложение')}
+});
+
+/* --- распределение: экран координатора зависит от модели --- */
+P.disp=()=>{const m=S.model,head=`<div class="mbar">${['A','B','C'].map(k=>`<button class="${m===k?'on':''}" onclick="A.model('${k}')"><b>${k==='A'?'А':k==='B'?'Б':'В'}</b> ${MODELS[k]}</button>`).join('')}<span class="mut sm">модель работы переключается здесь и в верхней панели</span></div>`;
+ if(m==='A'){const q=T.filter(t=>['new','coord'].includes(t.st)).sort((a,b)=>lossH(b)-lossH(a)||slaP(b)-slaP(a)),risk=T.filter(t=>isOpen(t)&&t.eng&&slaP(t)>=.8);
+  return `<h1>Назначение заявок</h1>${head}<div class="grid g2"><div><div class="box"><h3>Ждут исполнителя · ${q.length}</h3>${q.map(t=>{const s=stOf(t),n=nearest(s)[0];return `<div class="task"><div style="flex:1;min-width:0">${ageDot(t)}<b class="lnk" onclick="A.go('ticket',${t.id})">№${t.id}</b> ${CAT[t.cat].n}<div class="mut sm">${esc(plOf(s).n)} · ${t.reg} · в очереди ${dur(t.age)}${lossH(t)?` · <span style="color:var(--orange)">теряем ≈ ${rub(lossH(t))}/ч</span>`:''}</div>${n?`<div class="sm" style="margin-top:4px">Рекомендуем: ${av(n.e)} <b>${n.e.n}</b> <span class="mut">· ${n.e.x?n.km.toFixed(1)+' км · ':''}в работе ${n.load}</span></div>`:''}</div><div class="row" style="flex-direction:column;align-items:stretch">${n?`<button class="btn s" onclick="A.assignTo(${t.id},'${n.e.id}')">Назначить</button>`:''}<button class="btn g s" onclick="A.assign(${t.id})">Другой…</button></div></div>`}).join('')||'<p class="mut">Очередь пуста — все заявки распределены.</p>'}</div>
+  <div class="box" style="margin-top:10px"><h3>Риск просрочки · ${risk.length}</h3>${risk.map(t=>`<div class="sm lnk" style="padding:3px 0" onclick="A.go('ticket',${t.id})">№${t.id} · ${CAT[t.cat].n} · ${engById(t.eng).n} · ${Math.round(slaP(t)*100)}% срока</div>`).join('')||'<span class="mut sm">Нет</span>'}</div></div>
+  <div><div class="box"><h3>Москва сейчас</h3>${mapSvg()}</div></div></div>`}
+ if(m==='B'){const pool=T.filter(t=>t.st==='pool');
+  return `<h1>Биржа заявок</h1>${head}<div class="alert a-b">Заявки сами уходят свободным техникам рядом со станцией. Первый, кто нажал «Беру», забирает заявку. Координатор разбирает только исключения.</div><div class="grid g2"><div><div class="box"><h3>Сейчас на бирже · ${pool.length}</h3>${pool.map(t=>{const s=stOf(t),nb=nearest(s),stuck=t.age>=15;return `<div class="task"><div style="flex:1;min-width:0">${ageDot(t)}<b class="lnk" onclick="A.go('ticket',${t.id})">№${t.id}</b> ${CAT[t.cat].n}<div class="mut sm">${esc(plOf(s).n)} · висит ${dur(t.age)} · видят: ${nb.map(x=>x.e.n.split(' ')[0]).join(', ')||'никто'}</div>${stuck?'<div class="sm red">Никто не взял за 15 минут — нужен координатор</div>':''}</div><div class="row" style="flex-direction:column;align-items:stretch">${nb[0]?`<button class="sim" onclick="A.poolTake(${t.id},'${nb[0].e.id}')">▶ ${nb[0].e.n.split(' ')[0]} берёт</button>`:''}<button class="btn g s" onclick="A.assign(${t.id})">Назначить</button></div></div>`}).join('')||'<p class="mut">Биржа пуста. Создайте заявку или событие телеметрии ⚡ — она появится здесь.</p>'}</div></div>
+  <div><div class="box"><h3>Правила биржи</h3><ul class="cl sm"><li>Заявку видят техники региона на смене, ближайшие — первыми.</li><li>У техника не больше 3 заявок одновременно.</li><li>Через 15 минут без исполнителя — уведомление координатору.</li><li>Заявку с риском просрочки нельзя пропустить: она назначается ближайшему.</li><li>Пополнения и выгрузки идут в маршрут, а не на биржу (можно включить).</li></ul></div><div class="box" style="margin-top:10px"><h3>Кто где</h3>${mapSvg()}</div></div></div>`}
+ if(!Object.keys(ROUTE).length)buildRoutes();const es=ENG.filter(e=>e.reg==='Москва'&&e.shift),fc=ST.filter(s=>s.reg==='Москва'&&(s.trend<=-2||s.trend>=2));
+ return `<h1>Маршруты дня</h1>${head}<div class="alert a-y"><b>Прогноз на завтра по арендам за 4 недели</b> ${src('tz','статистика выдач')}: опустеют ${ST.filter(s=>s.reg==='Москва'&&s.trend<=-2).length} станций, переполнятся ${ST.filter(s=>s.reg==='Москва'&&s.trend>=2).length}. Система уже включила их в маршруты — техники приедут до того, как позвонит пользователь.</div>
+ <div class="row" style="margin-bottom:10px"><button class="btn" onclick="A.approve()">${S.appr?'✓ Маршруты утверждены':'Утвердить и отправить техникам'}</button><button class="btn g" onclick="A.rebuild()">Пересобрать</button><span class="mut sm">Срочная заявка встраивается в маршрут ближайшего техника сама.</span></div>
+ <div class="grid g2"><div>${es.map(e=>{const r=ROUTE[e.id]||[],pbIn=r.filter(x=>x.k==='fill').reduce((a,x)=>a+x.n,0),pbOut=r.filter(x=>x.k==='unload').reduce((a,x)=>a+x.n,0);return `<div class="box" style="margin-bottom:10px;border-left:4px solid ${e.c}"><div class="row" style="justify-content:space-between">${av(e)} <b style="flex:1">${e.n}</b><span class="mut sm">${r.length} точек · ~${Math.round(r.length*38/60*10)/10} ч · везёт ${pbIn} ПБ, заберёт ${pbOut}</span></div>${r.map((st,i)=>{const s=stopSt(st),t=st.t&&tById(st.t);return `<div class="stop ${st.done?'dn':''}"><span class="n">${st.done?'✓':i+1}</span><div style="flex:1;min-width:0">${t?`<b class="lnk" onclick="A.go('ticket',${t.id})">${CAT[t.cat].ic} №${t.id} ${CAT[t.cat].n}</b>`:`<b>${STOPK[st.k][1]} ${STOPK[st.k][0]}${st.n?' · '+(st.k==='fill'?'+':'−')+st.n+' ПБ':''}</b>${st.fc?' '+chip('по прогнозу','c-purple'):''}`}<div class="mut sm">${esc(plOf(s).n)} · ${fillTxt(s)}</div></div></div>`}).join('')||'<p class="mut sm">Маршрут пуст</p>'}</div>`}).join('')}</div>
+ <div><div class="box"><h3>Маршруты на карте</h3>${mapSvg({routes:1})}</div><div class="box" style="margin-top:10px"><h3>Что учитывает система</h3><ul class="cl sm"><li>Открытые заявки и их срок.</li><li>Заполнение станций сейчас и прогноз по арендам.</li><li>График моек: метро — раз в 3 недели.</li><li>Где техник начинает смену и сколько пауэрбанков у него на руках.</li><li>Часы работы площадок и пропуска.</li></ul></div></div></div>`};
+
+/* --- техники и смены --- */
+P.team=()=>`<h1>Техники и смены <span class="mut sm">${ENG.length}</span></h1><div class="stub">Сотрудники — из раздела админки «Сотрудники». Смены, нагрузка, пауэрбанки на руках и KPI — ${nw('Service Desk')}.</div>
+ <div class="tw"><table><tr><th>Техник</th><th>Регион</th><th>Смена ${src('new')}</th><th>В работе</th><th>Закрыто за месяц</th><th>ПБ на руках ${src('tz')}</th><th>В срок</th><th>Переработки</th></tr>${ENG.map(e=>{const cl=T.filter(t=>t.eng===e.id&&!isOpen(t)),ok=cl.filter(t=>slaP(t)<=1).length;return `<tr class="cl" onclick="A.go('eng','${e.id}')"><td>${av(e)} <b>${e.n}</b>${e.fr?'<div class="mut sm">'+e.fr+'</div>':''}</td><td>${e.reg}, ${e.zone}</td><td>${e.shift?`${chip('на смене','c-green')} <span class="sm mut">с ${e.shift} · ${e.hrs} ч</span>${e.hrs>8?' '+chip('переработка','c-red'):''}`:chip('не на смене','c-gray')}</td><td>${loadOf(e)}</td><td>${cl.length}</td><td>${e.pb}</td><td>${cl.length?Math.round(ok/cl.length*100)+'%':'—'}</td><td>${OT.filter(x=>x.eng===e.id).length}</td></tr>`}).join('')}</table></div>
+ <p class="mut sm">Техник входит в ту же админку со своей ролью; смена начинается кнопкой «На маршруте». Рабочий день — от неё до закрытия последней заявки; больше 8 часов — переработка с обязательной причиной.</p>`;
+P.eng=()=>{const e=engById(S.id),cl=T.filter(t=>t.eng===e.id&&!isOpen(t)),op=T.filter(t=>t.eng===e.id&&isOpen(t)),k=kpiOf(e);
+ return `<h1><span class="back" onclick="A.go('team')">‹</span>${av(e,1)} ${e.n} <span class="mut sm">${e.reg}, ${e.zone}${e.fr?' · '+e.fr:''}</span></h1>
+ <div class="grid g4 k2"><div class="box kpi"><b>${op.length}</b><span class="mut sm">в работе</span></div><div class="box kpi"><b>${cl.length}</b><span class="mut sm">закрыто за 30 дней</span></div><div class="box kpi"><b style="color:${k.k<=1?'var(--green)':'var(--red)'}">${k.k.toFixed(2)}</b><span class="mut sm">KPI: факт / норматив</span></div><div class="box kpi"><b>${e.pb}</b><span class="mut sm">пауэрбанков на руках</span></div></div>
+ <div class="grid g2" style="margin-top:10px"><div class="box"><h3>Сейчас</h3>${op.map(t=>`<div class="sm lnk" style="padding:3px 0" onclick="A.go('ticket',${t.id})">${ageDot(t)}№${t.id} · ${CAT[t.cat].n} · ${STS[t.st]}</div>`).join('')||'<span class="mut sm">Свободен</span>'}<div style="margin-top:10px"><button class="btn g s" onclick="S.me='${e.id}';A.role('eng')">Посмотреть глазами техника</button></div></div>
+ <div class="box"><h3>Пауэрбанки на руках · ${e.pb} ${src('tz','связь пауэрбанк — сотрудник')}</h3><div class="sm mut">${[...Array(Math.min(e.pb,8))].map((_,i)=>'ENG'+(51200+i*37+e.id.charCodeAt(1))).join(', ')}${e.pb>8?' и ещё '+(e.pb-8):''}</div><p class="mut sm">Статус maintenance в админке. При пополнении станции число уменьшается, при выгрузке — растёт.</p></div></div>`};
+function kpiOf(e){const cl=T.filter(t=>t.eng===e.id&&!isOpen(t)&&t.st!=='cancel');if(!cl.length)return{k:0,n:0,ok:0};const k=cl.reduce((a,t)=>a+Math.min(2,slaP(t)),0)/cl.length;return{k,n:cl.length,ok:Math.round(cl.filter(t=>slaP(t)<=1).length/cl.length*100)}}
+
+/* --- переработки --- */
+P.ot=()=>`<h1>Переработки</h1><p class="mut">Если рабочий день техника длиннее 8 часов, закрыть заявку можно только с причиной переработки. Руководитель подтверждает или отклоняет.</p>
+ <div class="tw"><table><tr><th>Техник</th><th>Дата</th><th>Сверх 8 ч</th><th>Заявка</th><th>Причина</th><th>Решение</th></tr>${OT.map((o,i)=>{const e=engById(o.eng);return `<tr><td>${av(e)} ${e.n}</td><td>${o.d}</td><td>${o.dur}</td><td>${o.t?`<span class="lnk" onclick="A.go('ticket',${o.t})">№${o.t}</span>`:'—'}</td><td>${o.why}</td><td>${o.st==='wait'?`<button class="btn s" onclick="OT[${i}].st='ok';render()">Подтвердить</button> <button class="btn g s" onclick="OT[${i}].st='no';render()">Отклонить</button>`:o.st==='ok'?chip('подтверждена','c-green'):chip('отклонена','c-gray')}</td></tr>`}).join('')}</table></div>
+ <div class="row" style="margin-top:10px"><button class="btn g s" onclick="A.toast('Выгрузка в Excel: переработки за ноябрь')">⤓ Выгрузить за месяц</button></div>`;
+
+/* --- KPI и отчёты --- */
+P.kpi=()=>{const rows=ENG.map(e=>({e,...kpiOf(e),ot:OT.filter(x=>x.eng===e.id).length,esc:T.filter(t=>t.eng===e.id&&t.st==='esc').length})).filter(r=>r.n).sort((a,b)=>a.k-b.k);
+ const lvl=k=>k<.8?['значительно быстрее норматива','c-green','премия +20% к переменной части']:k<=1?['в пределах норматива','c-blue','соответствует']:k<=1.2?['немного дольше норматива','c-orange','разобрать причины']:['существенно дольше','c-red','объяснительная, решение руководителя'];
+ return `<h1>KPI и отчёты</h1><div class="alert a-y sm">На первом этапе KPI считается для анализа и не влияет на премии, пока не накопится статистика.</div>
+ <h2>Техники за 30 дней</h2><div class="tw"><table><tr><th>#</th><th>Техник</th><th>Закрыто</th><th>В срок</th><th>KPI = факт / норматив</th><th>Оценка</th><th>Что делать</th><th>Эскалации</th><th>Переработки</th></tr>${rows.map((r,i)=>{const l=lvl(r.k);return `<tr class="cl" onclick="A.go('eng','${r.e.id}')"><td>${i+1}</td><td>${av(r.e)} ${r.e.n}</td><td>${r.n}</td><td>${r.ok}%</td><td><b>${r.k.toFixed(2)}</b></td><td>${chip(l[0],l[1])}</td><td class="sm">${l[2]}</td><td>${r.esc}</td><td>${r.ot}</td></tr>`}).join('')}</table></div>
+ <p class="mut sm">Если техник указал объективную причину (погода, пробки, нет доступа, массовая авария), заявка помечается «Требует рассмотрения» и не портит KPI до решения руководителя.</p>
+ <h2>Готовые отчёты</h2><div class="grid g3">${[['Нарушения SLA','по причинам, регионам, техникам'],['Стоимость обслуживания','станции, региона, категории заявок'],['Повторные поломки','станции с 2+ заявками за месяц'],['Работа КЦ','время регистрации, ошибки, повторные обращения'],['Загрузка техников','часы, переработки, простой'],['Франчайзи','сроки по станциям, которые они обслуживают']].map(x=>`<div class="box" style="cursor:pointer" onclick="A.toast('Отчёт «${x[0]}» сформирован: Excel, HTML или CSV. Можно отправлять по расписанию на почту')"><b>${x[0]}</b><div class="mut sm">${x[1]}</div></div>`).join('')}</div>`};
+
+/* --- настройки SLA --- */
+P.settings=()=>`<h1>Настройки SLA</h1><p class="mut">Нормативы меняются без программиста. Изменения применяются к новым заявкам.</p>
+ <div class="tw"><table><tr><th>Категория</th><th>Норматив, ч</th><th>Автозакрытие по телеметрии</th><th>Проверка координатором</th><th>Фото обязательны</th></tr>${Object.keys(CAT).map(k=>{const c=CAT[k];return `<tr><td>${c.ic} ${c.n}</td><td><input type="text" value="${c.h}" style="width:70px" onchange="CAT['${k}'].h=+this.value||CAT['${k}'].h;A.toast('Норматив «${c.n}»: '+CAT['${k}'].h+' ч')"></td><td>${['off','fill','unload'].includes(k)?`<span class="tg ${c.auto?'on':''}" onclick="CAT['${k}'].auto=!CAT['${k}'].auto;render()"></span>`:'<span class="mut sm">—</span>'}</td><td><span class="tg ${c.chk?'on':''}" onclick="CAT['${k}'].chk=!CAT['${k}'].chk;render()"></span></td><td><span class="tg ${k==='doc'?'':'on'}"></span></td></tr>`}).join('')}</table></div>
+ <div class="grid g3" style="margin-top:12px"><div class="box"><h3>Цвет заявки по времени в очереди</h3>${['g','y','r','rr'].map(c=>`<div class="kv"><span><span class="age ${c}"></span>${{g:'Зелёный',y:'Жёлтый',r:'Красный',rr:'Ярко-красный, мигает'}[c]}</span><span>${AGE_TXT[c]}</span></div>`).join('')}</div>
+ <div class="box"><h3>Эскалации</h3>${kv('80% срока','технику и координатору')}${kv('100% срока','руководителю подразделения')}${kv('+24 ч просрочки','руководителю сервиса')}${kv('Биржа без исполнителя','через 15 мин — координатору')}</div>
+ <div class="box"><h3>Пороги станций</h3>${kv('Почти пустая','меньше 25%')}${kv('Переполнена','больше 75%')}${kv('Нет связи','больше 30 мин')}${kv('Мойка в метро','раз в 21 день')}<p class="mut sm">Рабочий календарь, праздники и графики по регионам — там же.</p></div></div>`;
+
+/* --- разделы админки (как сейчас) --- */
+
+/* ===== 5. Рабочее место техника (роль в админке), «Как это работает», сценарии ===== */
+const efSt=t=>t._ef||t.st,efPh=t=>t.photos.concat(t._ph||[]);
+function apply(t,ns,o){o=o||{};const e=engById(t.eng);if(o.photo)t.photos.push(o.photo);if(o.com)t.com.push({who:e.n,t:o.com});if(o.ot){t.ot=o.ot;OT.unshift({eng:e.id,d:'23.11',dur:dur((e.hrs-8)*60),t:t.id,why:o.ot,st:'wait'})}
+ if(ns&&ns!==t.st){setSt(t,ns,o.txt||STS[ns],e.n);if(ns==='done'){if(CAT[t.cat].chk)setSt(t,'check','Ждёт проверки координатором','Система');else setSt(t,'closed','Закрыта после фотоотчёта','Система');t.dur=t.age;if(S.model==='C'&&ROUTE[e.id]){const st=ROUTE[e.id].find(x=>x.t===t.id);if(st)st.done=true}}}}
+Object.assign(A,{
+ est(id,ns,o){const t=tById(id);o=o||{};if(S.off){t._ef=ns||t._ef;if(o.photo)(t._ph=t._ph||[]).push(o.photo);S.q.push({lbl:o.lbl||STS[ns],run:()=>apply(t,ns,o)});render();return}apply(t,ns,o);render()},
+ offT(){S.off=!S.off;if(!S.off&&S.q.length){const n=S.q.length;S.q.forEach(x=>x.run());S.q=[];T.forEach(t=>{delete t._ef;delete t._ph});render();return A.toast('Связь появилась: '+n+' действия отправлены, координатор видит актуальный статус')}render();A.toast(S.off?'Нет связи: действия сохраняются в телефоне и отправятся сами':'Связь есть')},
+ shiftStart(){const e=engById(S.me);e.shift='13:40';e.hrs=0;render();A.toast('Смена началась в 13:40 — «На маршруте». Отсюда считается рабочий день')},
+ appT(id){S.app.scr='t';S.app.tid=id;render();const p=$('.pscr');if(p)p.scrollTop=0},
+ appStop(i){S.app.scr='stop';S.app.stop=i;render()},
+ appHome(){S.app.scr='home';render()},
+ stopDone(i){const e=engById(S.me),st=ROUTE[e.id][i],s=stopSt(st);const run=()=>{if(st.k==='fill'){s.pb+=st.n;e.pb-=st.n}else if(st.k==='unload'){s.pb-=st.n;e.pb+=st.n}else s.wash=0;st.done=true};
+  if(S.off){st.done=true;S.q.push({lbl:STOPK[st.k][0]+' · '+plOf(s).n,run:()=>{st.done=false;run()}})}else run();S.app.scr='home';render();A.toast(STOPK[st.k][0]+' отмечено'+(st.k==='fill'?': −'+st.n+' ПБ на руках':st.k==='unload'?': +'+st.n+' ПБ на руках':'')+'. Станция и маршрут обновлены')},
+ refuse(id){const t=tById(id);F={r:'Далеко, есть техник ближе'};A.open(`<h3>Отказаться от заявки</h3><label>Причина (обязательно)</label>${seg('r',['Далеко, есть техник ближе','Нет нужных запчастей','Заканчивается смена','Другое'],F.r)}${btns(`<button class="btn" onclick="A.refuseS(${id})">Отказаться</button>`,cancel)}`)},
+ refuseS(id){const t=tById(id),e=engById(t.eng);t.eng=null;setSt(t,S.model==='B'?'pool':'coord','Отказ техника '+e.n+': '+F.r,e.n);A.close();S.app.scr='home';render();A.toast('Заявка вернулась '+(S.model==='B'?'на биржу':'координатору'))},
+ finish(id){const t=tById(id),e=engById(t.eng);if(!efPh(t).some(p=>p.k==='after'))return A.toast('Сначала фото «после» — без него закрыть нельзя');const c=($('#acom')||{}).value||'';
+  if(e.hrs>8&&!F.ot){return A.open(`<h3>Рабочий день больше 8 часов</h3><p class="mut sm">Сегодня ${e.hrs} ч. Укажите причину переработки — без неё закрыть заявку нельзя. Руководитель подтвердит её в разделе «Переработки».</p><select id="otr">${OT_REASONS.map(x=>`<option>${x}</option>`).join('')}</select>${btns(`<button class="btn" onclick="F.ot=$('#otr').value;A.close();A.finish(${id})">Сохранить и закрыть</button>`,cancel)}`)}
+  A.est(id,'done',{com:c||'Работы выполнены.',ot:F.ot,lbl:'Выполнено',txt:'Работы выполнены, фото приложены'});F.ot=null;S.app.scr='home';render();A.toast(S.off?'Сохранено в телефоне, отправится при связи':'Готово. '+(CAT[t.cat].chk?'Координатор проверит фото и закроет заявку':'Заявка закрыта'))},
+ take(id){const t=tById(id),e=engById(S.me);if(loadOf(e)>=3)return A.toast('У вас уже 3 заявки — это лимит биржи');t.eng=e.id;setSt(t,'accepted','Взял с биржи',e.n);S.app.tab='my';render();A.toast('Заявка №'+id+' ваша. У остальных техников она исчезла')}
+});
+function phoneHome(){const e=engById(S.me),my=T.filter(t=>t.eng===e.id&&OPEN.includes(efSt(t))&&!['done','check'].includes(efSt(t))).sort((a,b)=>slaP(b)-slaP(a));
+ const card=t=>`<div class="pt" onclick="A.appT(${t.id})"><div class="row" style="justify-content:space-between;flex-wrap:nowrap">${ageDot(t)}<b style="flex:1">${CAT[t.cat].ic} ${CAT[t.cat].n}</b>${t._ef?chip('ждёт связи','c-gray'):''}</div><div class="sm">${esc(plT(t).n)}</div><div class="row sm mut" style="margin-top:4px;justify-content:space-between"><span>№${t.id} · ${STS[efSt(t)]}</span><span class="${slaP(t)>=.8?'red':''}">${slaP(t)>1?'просрочена':'осталось '+dur(norm(t)-t.age)}</span></div></div>`;
+ let body='';
+ if(S.model==='B'){const pool=T.filter(t=>t.st==='pool'&&t.reg===e.reg);body=`<div class="ptabs"><span class="${S.app.tab==='pool'?'on':''}" onclick="S.app.tab='pool';render()">Рядом · ${pool.length}</span><span class="${S.app.tab!=='pool'?'on':''}" onclick="S.app.tab='my';render()">Мои · ${my.length}</span></div>`+(S.app.tab==='pool'?pool.map(t=>`<div class="pt"><b>${CAT[t.cat].ic} ${CAT[t.cat].n}</b><div class="sm">${esc(plT(t).n)}</div><div class="sm mut">${e.x?dist(stOf(t),e).toFixed(1)+' км · ':''}висит ${dur(t.age)}</div><button class="btn s" style="margin-top:6px;width:100%" onclick="A.take(${t.id})">Беру</button></div>`).join('')||'<p class="mut sm" style="padding:8px">Рядом свободных заявок нет</p>':my.map(card).join('')||'<p class="mut sm" style="padding:8px">Заявок нет</p>')}
+ else if(S.model==='C'){if(!Object.keys(ROUTE).length)buildRoutes();const r=ROUTE[e.id]||[];const cur=r.findIndex(x=>!x.done);body=`<div class="sm mut" style="margin:6px 2px">Маршрут дня · ${r.filter(x=>x.done).length} из ${r.length} ${S.appr?'· утверждён':'· ждёт утверждения координатора'}</div>`+r.map((st,i)=>{const s=stopSt(st),t=st.t&&tById(st.t);return `<div class="pt ${st.done?'dn':''} ${i===cur?'cur':''}" onclick="${st.done?'':t?`A.appT(${t.id})`:`A.appStop(${i})`}"><div class="row" style="flex-wrap:nowrap"><span class="n">${st.done?'✓':i+1}</span><div style="flex:1;min-width:0"><b>${t?CAT[t.cat].ic+' '+CAT[t.cat].n:STOPK[st.k][1]+' '+STOPK[st.k][0]+(st.n?' · '+(st.k==='fill'?'+':'−')+st.n+' ПБ':'')}</b><div class="sm">${esc(plOf(s).n)}</div>${i===cur?'<div class="sm" style="color:var(--blue)">следующая точка</div>':''}</div></div></div>`}).join('')}
+ else body=`<div class="sm mut" style="margin:6px 2px">Мои заявки · ${my.length}</div>`+(my.map(card).join('')||'<p class="mut sm" style="padding:8px">Новых заявок нет</p>');
+ return `<div class="phd"><div><b>${e.n}</b><div class="sm mut">${e.reg}, ${e.zone}</div></div>${av(e)}</div>
+ ${e.shift?`<div class="pshift ${e.hrs>8?'ot':''}">На маршруте с ${e.shift} · ${e.hrs} ч${e.hrs>8?' · переработка':''}<span>ПБ на руках: <b>${e.pb}</b></span></div>`:`<button class="btn big" style="margin:8px 0" onclick="A.shiftStart()">На маршруте — начать смену</button>`}
+ ${S.q.length?`<div class="pq">Нет связи · ${S.q.length} действ. сохранены в телефоне и отправятся сами</div>`:''}${body}`}
+function phoneTicket(){const t=tById(S.app.tid),s=stOf(t),p=plOf(s),ef=efSt(t),ph=efPh(t),e=engById(t.eng);
+ const hasB=ph.some(x=>x.k==='before'),hasA=ph.some(x=>x.k==='after');let act='';
+ if(ef==='assigned')act=`<button class="btn big" onclick="A.est(${t.id},'accepted',{lbl:'Принял',txt:'Принял заявку'})">Принять</button><button class="btn g" style="width:100%;margin-top:6px" onclick="A.refuse(${t.id})">Отказаться</button>`;
+ if(ef==='accepted')act=`<button class="btn big" onclick="A.est(${t.id},'road',{lbl:'В пути',txt:'В пути'})">Еду</button>`;
+ if(ef==='road')act=`<button class="btn big" onclick="A.est(${t.id},'onsite',{lbl:'На месте',txt:'На объекте, геометка совпала (40 м)'})">Я на месте</button>`;
+ if(ef==='onsite')act=hasB?`<button class="btn big" onclick="A.est(${t.id},'work',{lbl:'Начал работы',txt:'Начал работы'})">Начать работы</button>`:`<button class="btn big" onclick="A.est(${t.id},null,{photo:{k:'before',l:'Общий вид'},lbl:'Фото «до»'})">📷 Фото «до»</button>`;
+ if(['work','wait','esc'].includes(ef))act=`${hasA?'':`<button class="btn big g" onclick="A.est(${t.id},null,{photo:{k:'after',l:'Итог'},lbl:'Фото «после»'})">📷 Фото «после»</button>`}<textarea id="acom" style="margin-top:8px" placeholder="Что сделано">Проверил слот, станция работает.</textarea><button class="btn big" style="margin-top:6px" ${hasA?'':'disabled'} onclick="A.finish(${t.id})">Готово</button><div class="row" style="margin-top:6px"><button class="btn g s" onclick="A.toast('Статус «Ожидание»: выберите причину — запчасти, доступ, согласование')">Ожидание</button><button class="btn g s" onclick="A.esc(${t.id})">Эскалация</button></div>`;
+ if(['done','check','closed','auto'].includes(ef))act='<div class="alert a-g sm">Выполнено. Координатор проверит фото.</div>';
+ if(ef==='pool')act=`<button class="btn big" onclick="A.take(${t.id})">Беру</button>`;
+ return `<div class="phd"><span class="lnk" onclick="A.appHome()">‹ Назад</span><span class="sm mut">№${t.id}</span></div>
+ <h3 style="margin:6px 0 2px">${CAT[t.cat].ic} ${CAT[t.cat].n}</h3><div class="row" style="gap:4px">${chip(STS[ef],'c-y')}${chip(slaP(t)>1?'просрочена':'осталось '+dur(norm(t)-t.age),slaP(t)>=.8?'c-red':'c-green')}${t._ef?chip('ждёт связи','c-gray'):''}</div>
+ <div class="pbox"><b>${esc(p.n)}</b><div class="sm">${esc(p.addr)}</div><div class="sm mut">Станция ${s.code} · ${s.on?'в сети':'не в сети'} · ${fillTxt(s)}${t.slot?' · слот '+t.slot:''}</div><div class="sm mut">${p.pass?'Нужен пропуск · ':''}${p.hours}</div><div class="row" style="margin-top:6px"><button class="btn g s" onclick="A.toast('Открываем навигатор до станции')">🧭 Маршрут</button><button class="btn g s" onclick="A.toast('Инструкция из базы знаний: ${CAT[t.cat].n.toLowerCase()}')">📘 Инструкция</button></div></div>
+ <div class="pbox"><div class="sm">${esc(t.desc)}</div>${t.com.slice(-2).map(m=>`<div class="sm mut" style="margin-top:4px">${esc(m.who)}: ${esc(m.t)}</div>`).join('')}</div>
+ <div class="row" style="margin:6px 0">${ph.map(x=>`<div class="ph sm2">${x.k==='before'?'До':'После'}</div>`).join('')}</div>
+ ${act}<div class="sm mut" style="margin-top:8px">Прошлые заявки по станции: ${T.filter(x=>x.sid===s.id&&x.id!==t.id).slice(0,2).map(x=>CAT[x.cat].n.toLowerCase()).join(', ')||'нет'}</div>`}
+function phoneStop(){const e=engById(S.me),st=ROUTE[e.id][S.app.stop],s=stopSt(st),p=plOf(s);
+ return `<div class="phd"><span class="lnk" onclick="A.appHome()">‹ Маршрут</span><span class="sm mut">точка ${S.app.stop+1}</span></div><h3 style="margin:6px 0 2px">${STOPK[st.k][1]} ${STOPK[st.k][0]}</h3>${st.fc?chip('по прогнозу: станция '+(st.k==='fill'?'опустеет':'переполнится')+' к вечеру','c-purple'):''}
+ <div class="pbox"><b>${esc(p.n)}</b><div class="sm">${esc(p.addr)}</div><div class="sm mut">Станция ${s.code} · сейчас ${fillTxt(s)}</div></div>
+ ${st.k==='fill'?`<div class="pbox">Положить <b>${st.n}</b> заряженных пауэрбанков. У вас на руках: ${e.pb}.<div class="scan" style="height:60px"></div><div class="sm mut">Станция сама считает серийные номера при установке.</div></div>`:st.k==='unload'?`<div class="pbox">Забрать <b>${st.n}</b> пауэрбанков. Они станут вашими: статус maintenance.</div>`:'<div class="pbox">Санобработка корпуса и экрана. Фото «до» и «после».</div>'}
+ <button class="btn big" onclick="A.stopDone(${S.app.stop})">Готово</button>`}
+P.app=()=>{const scr=S.app.scr==='t'&&S.app.tid?phoneTicket():S.app.scr==='stop'&&S.model==='C'?phoneStop():phoneHome();
+ return `${S.role!=='eng'?'<div class="alert a-b sm">Это рабочее место техника. Переключите роль на «Техник» в верхней панели.</div>':''}<div class="demo-in">Войти как <select onchange="S.me=this.value;S.app.scr='home';render()">${ENG.map(x=>`<option value="${x.id}" ${x.id===S.me?'selected':''}>${x.n} · ${x.reg}${x.fr?' · франчайзи':''}</option>`).join('')}</select> <span class="tg ${S.off?'':'on'}" onclick="A.offT()"></span> ${S.off?'нет связи — действия копятся в телефоне':'связь есть'}</div><div class="engw">${scr}</div>`};
+P.mypb=()=>{const e=engById(S.me),moves=(ROUTE[e.id]||[]).filter(x=>x.done&&x.k&&x.k!=='wash');
+ return `<h1>Мои пауэрбанки · ${e.pb}</h1><p class="mut sm">Пауэрбанки со статусом maintenance, закреплённые за вами ${src('tz','связь пауэрбанк — сотрудник')}. Пополнение станции списывает их с вас, выгрузка — добавляет.</p><div class="engw">${[...Array(Math.min(e.pb,12))].map((_,i)=>`<div class="pt"><div class="row" style="justify-content:space-between"><b>ENG${51200+i*37+e.id.charCodeAt(1)}</b>${chip(i%5===4?'Defective':'maintenance',i%5===4?'c-red':'c-y')}</div><div class="sm mut">заряд ${[100,96,88,74,12][i%5]}% · получен ${['сегодня 09:10','сегодня 11:42','вчера 18:05'][i%3]}</div></div>`).join('')}${e.pb>12?`<p class="mut sm">и ещё ${e.pb-12}</p>`:''}${moves.length?`<h2>Сегодня</h2>${moves.map(x=>`<div class="sm">${STOPK[x.k][0]} · ${esc(plOf(stopSt(x)).n)} · ${x.k==='fill'?'−':'+'}${x.n}</div>`).join('')}`:''}<button class="btn g" style="width:100%;margin-top:10px" onclick="A.toast('Неисправные пауэрбанки сданы на склад: статус Defective → ремонт')">Сдать неисправные на склад</button></div>`};
+
+/* --- Как это работает --- */
+const RC={user:['Пользователь','#7c5cc4'],kc:['Оператор КЦ','#1f6fb2'],coord:['Координатор','#b7791f'],eng:['Техник','#2f7d32'],sys:['Система','#595959'],lead:['Руководитель','#9b2c55']};
+const HOW={now:{t:'Как сейчас',lead:'Пример: человек вернул пауэрбанк, а аренда продолжает списывать деньги.',f:[['user','Звонит в КЦ'],['kc','Пишет сообщение в группу Telegram: Москва и регионы — разные группы','Номер станции и аренды вводят руками'],['coord','Читает группу и пересылает технику в личку','Сообщения теряются, назначение на глаз'],['eng','Едет, делает, пишет координатору, фото кидает в чат','Время, фото и результат не учитываются'],['coord','Отписывается в группе, что выполнено','Срок 3 дня никто не считает, истории станции нет']],pain:1},
+ A:{t:'А. Диспетчерская',tag:'шаг 1 · старт',lead:'Заявку создаёт КЦ или система, координатор назначает техника, всё фиксируется в карточке заявки.',f:[['kc','Создаёт заявку в карточке станции','Номер станции, аренда и слот подставляются сами'],['sys','Ставит срок и отдаёт координатору региона','При 80% и 100% срока — уведомления'],['coord','Назначает техника по рекомендации','Ближайший и наименее загруженный'],['eng','В админке с телефона: «еду» → «на месте» → фото → «готово»','Время пишется само'],['coord','Проверяет фото и закрывает','История станции и KPI обновляются']],plus:['Понятна всем, ломает минимум привычек','Полный контроль координатора'],minus:['Координатор остаётся узким местом'],show:"S.model='A';A.go('disp')"},
+ B:{t:'Б. Биржа заявок',tag:'шаг 3 · регионы и франчайзи',lead:'Как в такси: заявка уходит свободным техникам рядом, первый взявший её забирает.',f:[['sys','Заявка создана: КЦ или телеметрия'],['sys','Показывает её свободным техникам рядом со станцией'],['eng','Первый нажал «Беру» — заявка его'],['eng','Выполняет и закрывает с фото'],['coord','Разбирает только исключения','Никто не взял за 15 минут или горит срок']],plus:['Быстрее реакция','Координатор не пересылает заявки','Подходит регионам и франчайзи'],minus:['Нужны правила, чтобы неудобные заявки не висели'],show:"S.model='B';A.go('disp')"},
+ C:{t:'В. Маршрут дня',tag:'шаг 2 · пилот в Москве',lead:'Система сама собирает технику маршрут: заявки плюс станции, которые по прогнозу опустеют или переполнятся.',f:[['sys','Ночью прогнозирует по телеметрии и арендам, какие станции опустеют или переполнятся','Данные уже есть в админке'],['sys','Собирает маршруты: пополнения, выгрузки, мойки и заявки по порядку'],['coord','Утром утверждает или правит'],['eng','Идёт по маршруту, ведёт учёт пауэрбанков на руках'],['sys','Срочная заявка встраивается в маршрут ближайшего']],plus:['Станции реже пустеют — больше аренд','Меньше пробега и звонков в КЦ','Закрывает пополнение и выгрузку'],minus:['Нужен прогноз по арендам','Новая привычка для координаторов'],show:"S.model='C';buildRoutes();A.go('disp')"}};
+P.how=()=>{const k=S.how||'now',h=HOW[k];
+ return `<h1>Как это работает</h1><p class="mut">Процесс сейчас и три модели работы Service Desk. Модели можно сочетать; каждую можно включить и пройти руками.</p>
+ <div class="recm"><b>Наша рекомендация — запускать по шагам, а не выбирать одну модель</b><div class="recs"><div><span>1</span><b>Старт</b>А Диспетчерская: привычно координаторам, заявки сразу из КЦ и телеметрии.</div><div><span>2</span><b>Через 1–2 месяца</b>В Маршрут дня — пилот в Москве, когда накопится статистика по заявкам и арендам.</div><div><span>3</span><b>Регионы</b>Б Биржа — для франчайзи, где нет своего координатора.</div></div></div>
+ <div class="mbar">${Object.keys(HOW).map(x=>`<button class="${k===x?'on':''}" onclick="S.how='${x}';render()">${HOW[x].t}</button>`).join('')}</div>
+ <div class="box">${h.tag?chip(h.tag,'c-y'):''}<p style="margin:8px 0">${h.lead}</p><ol class="flow">${h.f.map(([r,w,n])=>`<li style="--c:${RC[r][1]}"><span class="who">${RC[r][0]}</span><div class="what">${w}</div>${n?`<span class="${h.pain?'pain':'gain'}">${n}</span>`:''}</li>`).join('')}</ol>
+ ${h.plus?`<div class="grid g2"><div><b style="color:var(--green)">Плюсы</b><ul class="cl sm">${h.plus.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><b style="color:var(--red)">Минусы</b><ul class="cl sm">${h.minus.map(x=>`<li>${x}</li>`).join('')}</ul></div></div><button class="btn" style="margin-top:8px" onclick="${h.show}">Включить эту модель</button>`:'<div class="alert a-y sm">Итог: нет единого списка заявок, срок в 3 дня не контролируется, нет истории станций, премии техникам считают вручную.</div>'}</div>
+ <h2>Сравнение</h2><div class="tw"><table><tr><th></th><th>А. Диспетчерская</th><th>Б. Биржа</th><th>В. Маршрут дня</th></tr>${[['Кто назначает техника','Координатор','Техник берёт сам','Система, координатор утверждает'],['Откуда заявки','КЦ, телеметрия','КЦ, телеметрия','Прогноз, КЦ, телеметрия'],['Реакция','После звонка','После звонка, быстрее','<b>До звонка</b>'],['Нагрузка на координатора','Высокая','Низкая','Средняя'],['Сложность внедрения','Низкая','Средняя','Высокая']].map(r=>`<tr><td><b>${r[0]}</b></td>${r.slice(1).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>
+ <h2>Одна админка, разные роли</h2><div class="arch"><div class="ab"><b>Офис: КЦ, координаторы, руководители</b><span>Заявки, станции, сроки, KPI, переработки. Рядом — CRM менеджеров.</span></div><div class="ab"><b>Поле: роль «Техник»</b><span>Та же админка с телефона: смена, свои заявки и маршрут, фото, работа без VPN и при плохой связи. Для техников EnerGO и франчайзи.</span></div><div class="ab base"><b>Общая база данных</b><span>Станции, телеметрия, пауэрбанки, аренды, заявки, история обслуживания — без синхронизации между системами.</span></div></div>`};
+
+/* --- CRM: следующий этап --- */
+
+/* --- «Ещё» на телефоне --- */
+P.more=()=>`<h1>Service Desk</h1><div class="grid" style="grid-template-columns:1fr 1fr">${sdNav().map(i=>`<div class="box" style="cursor:pointer;padding:10px" onclick="A.go('${i[0]}')">${i[1]}</div>`).join('')}</div>`;
+
+
+/* --- запуск --- */
+window.addEventListener('resize',()=>{const m=app.classList.contains('mobile');layout();if(m!==app.classList.contains('mobile'))render()});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('.hsrch')){const r=$('#fres');if(r)r.hidden=true}});
+layout();render();
+setInterval(()=>{const n=$('#ntimer');if(n&&S.page==='new')n.textContent='⏱ '+Math.round((Date.now()-(S.newT0||Date.now()))/1000)+' сек'},1000);
+setTimeout(()=>{if($('#modal').classList.contains('on'))return;const s=ST.filter(x=>x.on&&x.reg==='Москва')[11];if(!s)return;A.tele('off',s.id)},60000);
+
+</script>
+</body>
+</html>
