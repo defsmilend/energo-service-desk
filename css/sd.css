@@ -90,3 +90,17 @@ body.phoneview #frame{flex:none;height:min(820px,calc(100% - 64px))}
 
 .demo-in{border:1.5px dashed #722ed1;color:#4a2396;background:#f1e9ff;border-radius:8px;padding:6px 10px;font-size:12px;margin-bottom:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.demo-in select{width:auto;font-size:12px;padding:3px 6px;background:#fff;color:#3b1a80;border-color:#c9b2f2}
 .engw{max-width:560px}
+
+/* телефон: навигация и узкие экраны */
+#hback{font-weight:600;padding:6px 10px}
+.mobile h1 .back{display:none}
+.mobile h1{font-size:19px;flex-wrap:wrap}
+.mobile .tabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.mobile .tabs::-webkit-scrollbar{display:none}
+.mobile .tab{flex:none;white-space:nowrap;padding-left:10px;padding-right:10px}
+.mobile .pstep{overflow-x:auto;scrollbar-width:none}.mobile .pstep::-webkit-scrollbar{display:none}
+.mobile .ps{min-width:72px;flex:none}
+.mlist{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.mrow{display:flex;align-items:center;gap:8px;padding:14px;cursor:pointer;border-top:1px solid var(--line)}
+.mrow:first-child{border-top:0}.mrow span:first-child{flex:1}.mrow:active{background:var(--bg)}
+[hidden]{display:none!important}
+@media(max-width:767px){#demo{flex-wrap:wrap;white-space:normal;row-gap:6px;column-gap:6px;padding-block:6px}#demo .dsep,#pv{display:none}#mseg{display:inline-flex;gap:4px}}

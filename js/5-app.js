@@ -70,7 +70,8 @@ P.how=()=>{const k=S.how||'now',h=HOW[k];
 /* --- CRM: следующий этап --- */
 
 /* --- «Ещё» на телефоне --- */
-P.more=()=>`<h1>Service Desk</h1><div class="grid" style="grid-template-columns:1fr 1fr">${sdNav().map(i=>`<div class="box" style="cursor:pointer;padding:10px" onclick="A.go('${i[0]}')">${i[1]}</div>`).join('')}</div>`;
+P.more=()=>{const tabs=mRoots(),l=sdNav().filter(x=>!tabs.includes(x[0]));
+ return `<h1>Ещё</h1><div class="mlist">${l.map(i=>`<div class="mrow" onclick="A.go('${i[0]}')"><span>${i[1]}</span>${badge(i[0])?`<span class="new">${badge(i[0])}</span>`:''}<span class="mut">›</span></div>`).join('')}</div><p class="mut sm" style="margin-top:12px">${ROLES[S.role]} · модель «${MODELS[S.model]}»</p>`};
 
 
 /* --- запуск --- */

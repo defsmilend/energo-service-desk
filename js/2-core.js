@@ -72,6 +72,12 @@ function sdNav(){const r=S.role,all=['kc','coord','eng','lead'];
  return [['dash','Обзор',['coord','lead']],['tickets','Заявки',['kc','coord','lead']],['new','Новая заявка',['kc']],['disp',DISP[S.model],['coord','lead']],['app','Моя смена',['eng']],['mypb','Мои пауэрбанки',['eng']],['stations','Станции региона',['eng']],['stations','Станции',['kc','coord','lead']],['team','Техники и смены',['coord','lead']],['ot','Переработки',['lead']],['kpi','KPI и отчёты',['lead']],['settings','Настройки SLA',['lead']],['how','Как это работает',all]].filter(x=>x[2].includes(r))}
 function badge(k){const o=T.filter(isOpen);return k==='tickets'?o.filter(t=>S.role==='kc'?t.src==='КЦ':true).length:k==='disp'?(S.model==='B'?o.filter(t=>t.st==='pool').length:S.model==='A'?o.filter(t=>['coord','new'].includes(t.st)).length:0):k==='ot'?OT.filter(x=>x.st==='wait').length:0}
 const act=k=>S.page===k||(k==='tickets'&&S.page==='ticket')||(k==='stations'&&S.page==='station')||(k==='team'&&S.page==='eng');
+const DISPS={A:'Назначение',B:'Биржа',C:'Маршруты'};
+function mTabs(){const r=S.role;return r==='kc'?[['tickets','Заявки'],['new'],['stations','Станции'],['more','Ещё']]
+ :r==='eng'?[['app','Моя смена'],['mypb','Пауэрбанки'],['stations','Станции'],['more','Ещё']]
+ :r==='lead'?[['dash','Обзор'],['tickets','Заявки'],['disp',DISPS[S.model]],['kpi','KPI'],['more','Ещё']]
+ :[['dash','Обзор'],['tickets','Заявки'],['disp',DISPS[S.model]],['team','Техники'],['more','Ещё']]}
+const mRoots=()=>mTabs().map(x=>x[0]);
 function navHtml(){const mi=(k,l,extra)=>`<div class="mi ${act(k)?'on':''}" onclick="A.go('${k}')">${l}${extra||''}</div>`,b=k=>{const n=badge(k);return n?` <span class="new">${n}</span>`:''};
  const grp=(k,t,inner,newb)=>`<div class="grp" onclick="S.open.${k}=!S.open.${k};render()"><span>${t}${newb?' <span class="new">новое</span>':''}</span><span class="mut">${S.open[k]?'⌃':'⌄'}</span></div>${S.open[k]?inner:''}`;
  return grp('sd','Service Desk',sdNav().map(x=>mi(x[0],x[1],b(x[0]))).join(''),1)}
@@ -79,17 +85,21 @@ function render(){const m=$('#main'),top=m.scrollTop;
  const r=$('#role');if(r)r.value=S.role;$$('#mseg button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.model));const q=$('#qrt');if(q)q.classList.toggle('on',S.qr);
  $('#hello').textContent='Привет, '+who();$('#hrole').textContent=ROLES[S.role];
  $('#nav').innerHTML=navHtml();
- const ic={dash:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',tickets:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>',app:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
+ const ic={dash:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',tickets:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>',app:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+  stations:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',team:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.9.2 5 2.6 5 5.8"/>',
+  disp:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/>',kpi:'<path d="M3 20h18"/><rect x="5" y="11" width="3" height="7"/><rect x="10.5" y="7" width="3" height="11"/><rect x="16" y="4" width="3" height="14"/>',mypb:'<rect x="7" y="4" width="10" height="17" rx="2"/><path d="M10 2h4M10 10l2-2 2 2M12 8v6"/>'};
  const tb=(k,t,i)=>`<div class="${act(k)?'on':''}" onclick="A.go('${k}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic[i||k]}</svg>${t}</div>`;
- $('#tabbar').innerHTML=S.role==='eng'?tb('app','Моя смена','app')+tb('mypb','Пауэрбанки','tickets')+tb('stations','Станции','dash')+tb('how','Справка','more'):tb('dash','Обзор')+tb('tickets','Заявки')+`<div class="plus" onclick="A.go('new')">+</div>`+tb('app','Техник')+tb('more','Ещё');
+ $('#tabbar').innerHTML=mTabs().map(x=>x[0]==='new'?`<div class="plus" onclick="A.go('new')">+</div>`:tb(x[0],x[1])).join('');
+ const mob=app.classList.contains('mobile'),hb=$('#hback');if(hb){const sh=mob&&!mRoots().includes(S.page);hb.hidden=!sh;$('header .logo').hidden=sh}
  app.classList.toggle('srcs',S.srcs);const sb=$('#sbt');if(sb)sb.classList.toggle('on',S.srcs);
  m.innerHTML='<div class="page">'+(S.srcs?SRC_LEGEND():'')+(P[S.page]||P.dash)()+'</div>';
  if(S._nav){m.scrollTop=0;S._nav=false}else m.scrollTop=top;bellUpd()}
 function layout(){app.classList.toggle('mobile',document.body.classList.contains('phoneview')||window.innerWidth<768);const pv=$('#pv');if(pv)pv.classList.toggle('on',document.body.classList.contains('phoneview'))}
 
 Object.assign(A,{
- go(p,id,tab){if(p==='new'&&S.role!=='kc'&&S.role!=='lead'&&S.role!=='coord'){}S.page=p;S.id=id||null;S.tab=tab||'info';S.lim={};S._nav=true;if(p==='new')S.newT0=Date.now();render()},
- role(r){if(r==='eng'&&!document.body.classList.contains('phoneview')){document.body.classList.add('phoneview');S._ap=1;layout()}else if(r!=='eng'&&S._ap){document.body.classList.remove('phoneview');S._ap=0;layout()}S.app.scr='home';S.role=r;S.page=r==='kc'?'new':r==='eng'?'app':r==='lead'?'dash':'disp';if(r==='kc')S.newT0=Date.now();S._nav=true;render()},
+ go(p,id,tab){S.hist=S.hist||[];if(mRoots().includes(p)&&!id)S.hist=[];else if(!(S.page===p&&S.id===(id||null)))S.hist.push({p:S.page,id:S.id,tab:S.tab});S.page=p;S.id=id||null;S.tab=tab||'info';S.lim={};S._nav=true;if(p==='new')S.newT0=Date.now();render()},
+ back(){if(S.page==='app'&&S.app.scr!=='home')return A.appHome();const h=(S.hist||[]).pop();if(!h)return A.go(mRoots()[0]);S.page=h.p;S.id=h.id;S.tab=h.tab;S.lim={};S._nav=true;render()},
+ role(r){S.hist=[];if(r==='eng'&&window.innerWidth>=768&&!document.body.classList.contains('phoneview')){document.body.classList.add('phoneview');S._ap=1;layout()}else if(r!=='eng'&&S._ap){document.body.classList.remove('phoneview');S._ap=0;layout()}S.app.scr='home';S.role=r;S.page=r==='kc'?'new':r==='eng'?'app':r==='lead'?'dash':'disp';if(r==='kc')S.newT0=Date.now();S._nav=true;render()},
  model(m){S.model=m;if(m==='C')buildRoutes();if(S.page==='disp'||S.page==='app'||S.page==='how')render();else render();A.toast('Модель работы: '+MODELS[m]+'. '+(m==='A'?'Заявки распределяет координатор.':m==='B'?'Заявки уходят на биржу техникам рядом.':'Система собирает маршруты дня.'))},
  srcs(){S.srcs=!S.srcs;render();A.toast(S.srcs?'Метки показывают, что уже есть в админке, что нужно уточнить и что добавляет Service Desk':'Метки источников скрыты')},
  phone(){document.body.classList.toggle('phoneview');layout();render()},
