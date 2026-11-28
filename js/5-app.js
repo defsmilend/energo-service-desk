@@ -18,15 +18,56 @@ Object.assign(A,{
   A.est(id,'done',{com:c||'Работы выполнены.',ot:F.ot,lbl:'Выполнено',txt:'Работы выполнены, фото приложены'});F.ot=null;S.app.scr='home';render();A.toast(S.off?'Сохранено в телефоне, отправится при связи':'Готово. '+(CAT[t.cat].chk?'Координатор проверит фото и закроет заявку':'Заявка закрыта'))},
  take(id){const t=tById(id),e=engById(S.me);if(loadOf(e)>=3)return A.toast('У вас уже 3 заявки — это лимит биржи');t.eng=e.id;setSt(t,'accepted','Взял с биржи',e.n);S.app.tab='my';render();A.toast('Заявка №'+id+' ваша. У остальных техников она исчезла')}
 });
-function phoneHome(){const e=engById(S.me),my=T.filter(t=>t.eng===e.id&&OPEN.includes(efSt(t))&&!['done','check'].includes(efSt(t))).sort((a,b)=>slaP(b)-slaP(a));
+/* --- карта заявок техника --- */
+const myOf=e=>T.filter(t=>t.eng===e.id&&OPEN.includes(efSt(t))&&!['done','check'].includes(efSt(t))).sort((a,b)=>slaP(b)-slaP(a));
+const urgCol=t=>slaP(t)>=1?'#f5222d':slaP(t)>=.8?'#fa8c16':'#52c41a';
+function engItems(e){
+ if(S.model==='C'){if(!Object.keys(ROUTE).length)buildRoutes();return (ROUTE[e.id]||[]).map((st,i)=>{const t=st.t&&tById(st.t);return {k:'s'+i,s:stopSt(st),t,stop:i,done:st.done,lab:st.done?'✓':String(i+1),col:st.done?'#8c8c8c':t?urgCol(t):'#2f54eb'}})}
+ let it=myOf(e).map((t,i)=>({k:'t'+t.id,s:stOf(t),t,lab:String(i+1),col:urgCol(t)}));
+ if(S.model==='B')it=it.concat(T.filter(t=>t.st==='pool'&&t.reg===e.reg).map(t=>({k:'t'+t.id,s:stOf(t),t,lab:'+',col:urgCol(t),free:1})));
+ return it}
+function engMap(e,it){const pts=it.map(x=>[x.s.x,x.s.y]).concat(e.x?[[e.x,e.y]]:[]);
+ if(!pts.length)pts.push([500,300]);
+ let x0=Math.min(...pts.map(p=>p[0]))-70,x1=Math.max(...pts.map(p=>p[0]))+70,y0=Math.min(...pts.map(p=>p[1]))-70,y1=Math.max(...pts.map(p=>p[1]))+70;
+ let w=Math.max(x1-x0,300),h=Math.max(y1-y0,w*.85);w=Math.max(w,h/.85);const cx=(x0+x1)/2,cy=(y0+y1)/2;x0=cx-w/2;y0=cy-h/2;
+ const u=w/340,sel=S.app.sel;
+ const bg=`<rect x="-500" y="-500" width="2000" height="1600" fill="var(--map)"/><path d="M0 60 C300 120 600 0 1000 90" stroke="#b9d4ea" stroke-width="30" fill="none" opacity=".8"/>${[110,270,440,560].map(y=>`<line x1="0" y1="${y}" x2="1000" y2="${y+30}" stroke="var(--card)" stroke-width="9"/>`).join('')}${[180,350,540,690,880].map(x=>`<line x1="${x}" y1="0" x2="${x-40}" y2="600" stroke="var(--card)" stroke-width="9"/>`).join('')}`;
+ const route=S.model==='C'&&e.x&&it.length?`<polyline points="${[[e.x,e.y]].concat(it.map(x=>[x.s.x,x.s.y])).map(p=>p.join(',')).join(' ')}" fill="none" stroke="${e.c}" stroke-width="${3*u}" stroke-opacity=".7" stroke-dasharray="${8*u} ${6*u}"/>`:'';
+ const ctx=ST.filter(z=>z.reg===e.reg&&!it.some(x=>x.s===z)).map(z=>`<circle cx="${z.x}" cy="${z.y}" r="${4*u}" fill="var(--mut)" opacity=".35"/>`).join('');
+ const pins=it.map(x=>{const on=x.k===sel,r=(on?19:15)*u;return `<g style="cursor:pointer" onclick="S.app.sel='${x.k}';render()">${on?`<circle cx="${x.s.x}" cy="${x.s.y}" r="${r+6*u}" fill="${x.col}" opacity=".22"/>`:''}<circle cx="${x.s.x}" cy="${x.s.y}" r="${r}" fill="${x.free?'var(--card)':x.col}" stroke="${x.free?x.col:'var(--card)'}" stroke-width="${(x.free?3:2.5)*u}"${x.free?` stroke-dasharray="${4*u} ${3*u}"`:''}/><text x="${x.s.x}" y="${x.s.y+5*u}" text-anchor="middle" font-size="${14*u}" font-weight="700" fill="${x.free?x.col:'#fff'}">${x.lab}</text></g>`}).join('');
+ const me=e.x?`<g><circle class="mepulse" cx="${e.x}" cy="${e.y}" r="${20*u}" fill="#2f54eb" opacity=".3"/><circle cx="${e.x}" cy="${e.y}" r="${10*u}" fill="#2f54eb" stroke="#fff" stroke-width="${3.5*u}"/><text x="${e.x}" y="${e.y-17*u}" text-anchor="middle" font-size="${11*u}" font-weight="700" fill="var(--tx)">Вы</text></g>`:'';
+ return `<svg class="map emap" viewBox="${x0} ${y0} ${w} ${h}" role="img" aria-label="Мои заявки на карте">${bg}${ctx}${route}${pins}${me}</svg>`}
+function engMapView(e){const it=engItems(e);
+ if(!it.some(x=>x.k===S.app.sel)){const f=it.find(x=>!x.done&&!x.free)||it[0];S.app.sel=f?f.k:null}
+ const x=it.find(x=>x.k===S.app.sel);let card='';
+ if(x){const t=x.t,s=x.s,p=plOf(s),km=dist(s,e);
+  const left=t?(slaP(t)>1?'<span class="red">просрочена</span>':'осталось '+dur(norm(t)-t.age)):'';
+  let main;
+  if(x.free)main=`<button class="btn" onclick="A.take(${t.id})">Беру</button>`;
+  else if(t&&efSt(t)==='assigned')main=`<button class="btn" onclick="A.est(${t.id},'accepted',{lbl:'Принял',txt:'Принял заявку'})">Принять</button>`;
+  else if(t&&efSt(t)==='accepted')main=`<button class="btn" onclick="A.est(${t.id},'road',{lbl:'В пути',txt:'В пути'})">Еду</button>`;
+  else if(t&&efSt(t)==='road')main=`<button class="btn" onclick="A.est(${t.id},'onsite',{lbl:'На месте',txt:'На объекте, геометка совпала (40 м)'})">Я на месте</button>`;
+  else main=x.done?'':`<button class="btn" onclick="${t?`A.appT(${t.id})`:`A.appStop(${x.stop})`}">Открыть</button>`;
+  const op=t&&!x.free?`A.appT(${t.id})`:!t&&!x.done?`A.appStop(${x.stop})`:'';
+  card=`<div class="pt emcard"><div class="row" style="flex-wrap:nowrap;gap:8px;${op?'cursor:pointer':''}" ${op?`onclick="${op}"`:''}><span class="emn" style="background:${x.free?'var(--card)':x.col};color:${x.free?x.col:'#fff'};border-color:${x.col}">${x.lab}</span><div style="flex:1;min-width:0"><b>${t?CAT[t.cat].ic+' '+CAT[t.cat].n:STOPK[ROUTE[e.id][x.stop].k][1]+' '+STOPK[ROUTE[e.id][x.stop].k][0]}</b><div class="sm">${esc(p.n)}</div><div class="sm mut">${esc(p.addr)}</div></div>${op?'<span class="mut" style="font-size:20px">›</span>':''}</div>
+  <div class="row sm" style="margin-top:6px;justify-content:space-between"><span class="mut">${km?km.toFixed(1)+' км от вас':''}${t?' · '+(x.free?'свободная':STS[efSt(t)]):''}${x.done?' · выполнено':''}</span><span>${left}</span></div>
+  ${p.pass?'<div class="sm" style="margin-top:4px;color:var(--orange,#d46b08)">Нужен пропуск</div>':''}
+  <div class="row emb" style="margin-top:8px">${main}<button class="btn g" onclick="A.toast('Открываем Яндекс Навигатор: маршрут до ${esc(p.n).replace(/'/g,'')}')">🧭 Маршрут</button></div></div>`}
+ const open=it.filter(x=>!x.done&&!x.free).length,free=it.filter(x=>x.free).length;
+ return `<div class="sm mut" style="margin:6px 2px">${S.model==='C'?'Маршрут дня на карте':'Мои заявки'} · ${open}${free?' · свободных рядом: '+free:''}</div>${engMap(e,it)}
+ <div class="row sm mut emlg"><span><i class="lg" style="background:#f5222d"></i>просрочена</span><span><i class="lg" style="background:#fa8c16"></i>срок на исходе</span><span><i class="lg" style="background:#52c41a"></i>в срок</span>${S.model==='B'?'<span><i class="lg" style="border:2px dashed #8c8c8c;background:none"></i>свободная</span>':''}</div>
+ ${card||'<p class="mut sm" style="padding:8px">Заявок нет</p>'}`}
+function phoneHome(){const e=engById(S.me),my=myOf(e);
  const card=t=>`<div class="pt" onclick="A.appT(${t.id})"><div class="row" style="justify-content:space-between;flex-wrap:nowrap">${ageDot(t)}<b style="flex:1">${CAT[t.cat].ic} ${CAT[t.cat].n}</b>${t._ef?chip('ждёт связи','c-gray'):''}</div><div class="sm">${esc(plT(t).n)}</div><div class="row sm mut" style="margin-top:4px;justify-content:space-between"><span>№${t.id} · ${STS[efSt(t)]}</span><span class="${slaP(t)>=.8?'red':''}">${slaP(t)>1?'просрочена':'осталось '+dur(norm(t)-t.age)}</span></div></div>`;
  let body='';
  if(S.model==='B'){const pool=T.filter(t=>t.st==='pool'&&t.reg===e.reg);body=`<div class="ptabs"><span class="${S.app.tab==='pool'?'on':''}" onclick="S.app.tab='pool';render()">Рядом · ${pool.length}</span><span class="${S.app.tab!=='pool'?'on':''}" onclick="S.app.tab='my';render()">Мои · ${my.length}</span></div>`+(S.app.tab==='pool'?pool.map(t=>`<div class="pt"><b>${CAT[t.cat].ic} ${CAT[t.cat].n}</b><div class="sm">${esc(plT(t).n)}</div><div class="sm mut">${e.x?dist(stOf(t),e).toFixed(1)+' км · ':''}висит ${dur(t.age)}</div><button class="btn s" style="margin-top:6px;width:100%" onclick="A.take(${t.id})">Беру</button></div>`).join('')||'<p class="mut sm" style="padding:8px">Рядом свободных заявок нет</p>':my.map(card).join('')||'<p class="mut sm" style="padding:8px">Заявок нет</p>')}
  else if(S.model==='C'){if(!Object.keys(ROUTE).length)buildRoutes();const r=ROUTE[e.id]||[];const cur=r.findIndex(x=>!x.done);body=`<div class="sm mut" style="margin:6px 2px">Маршрут дня · ${r.filter(x=>x.done).length} из ${r.length} ${S.appr?'· утверждён':'· ждёт утверждения координатора'}</div>`+r.map((st,i)=>{const s=stopSt(st),t=st.t&&tById(st.t);return `<div class="pt ${st.done?'dn':''} ${i===cur?'cur':''}" onclick="${st.done?'':t?`A.appT(${t.id})`:`A.appStop(${i})`}"><div class="row" style="flex-wrap:nowrap"><span class="n">${st.done?'✓':i+1}</span><div style="flex:1;min-width:0"><b>${t?CAT[t.cat].ic+' '+CAT[t.cat].n:STOPK[st.k][1]+' '+STOPK[st.k][0]+(st.n?' · '+(st.k==='fill'?'+':'−')+st.n+' ПБ':'')}</b><div class="sm">${esc(plOf(s).n)}</div>${i===cur?'<div class="sm" style="color:var(--blue)">следующая точка</div>':''}</div></div></div>`}).join('')}
  else body=`<div class="sm mut" style="margin:6px 2px">Мои заявки · ${my.length}</div>`+(my.map(card).join('')||'<p class="mut sm" style="padding:8px">Новых заявок нет</p>');
+ const vt=`<div class="vt"><span class="${S.app.view!=='map'?'on':''}" onclick="S.app.view='list';render()">☰ Список</span><span class="${S.app.view==='map'?'on':''}" onclick="S.app.view='map';render()">⌖ Карта</span></div>`;
+ if(S.app.view==='map')body=engMapView(e);
  return `<div class="phd"><div><b>${e.n}</b><div class="sm mut">${e.reg}, ${e.zone}</div></div>${av(e)}</div>
  ${e.shift?`<div class="pshift ${e.hrs>8?'ot':''}">На маршруте с ${e.shift} · ${e.hrs} ч${e.hrs>8?' · переработка':''}<span>ПБ на руках: <b>${e.pb}</b></span></div>`:`<button class="btn big" style="margin:8px 0" onclick="A.shiftStart()">На маршруте — начать смену</button>`}
- ${S.q.length?`<div class="pq">Нет связи · ${S.q.length} действ. сохранены в телефоне и отправятся сами</div>`:''}${body}`}
+ ${S.q.length?`<div class="pq">Нет связи · ${S.q.length} действ. сохранены в телефоне и отправятся сами</div>`:''}${vt}${body}`}
 function phoneTicket(){const t=tById(S.app.tid),s=stOf(t),p=plOf(s),ef=efSt(t),ph=efPh(t),e=engById(t.eng);
  const hasB=ph.some(x=>x.k==='before'),hasA=ph.some(x=>x.k==='after');let act='';
  if(ef==='assigned')act=`<button class="btn big" onclick="A.est(${t.id},'accepted',{lbl:'Принял',txt:'Принял заявку'})">Принять</button><button class="btn g" style="width:100%;margin-top:6px" onclick="A.refuse(${t.id})">Отказаться</button>`;
